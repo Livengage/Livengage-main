@@ -13,7 +13,7 @@ export const ECOSYSTEM_HERO_DATA: EcosystemHeroContent = {
   primaryButtonText: 'Register as an Agent',
   secondaryButtonText: 'View Agent Benefits',
   imageUrl:
-    'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2000&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop',
   imageAlt:
     'A sophisticated analytics dashboard showing global streaming data and team growth.',
 };
@@ -57,9 +57,9 @@ export const PARTNERSHIP_TIERS: PartnershipTier[] = [
 
 export const ECOSYSTEM_STATS: EcosystemStat[] = [
   { value: '0%', label: 'Startup Fees' },
-  { value: 'Daily', label: 'Fast Payouts' },
-  { value: '24/7', label: 'Official Support' },
-  { value: '100%', label: 'Transparent Earnings' },
+  { value: 'Weekly', label: 'Verified Payouts' },
+  { value: '24/7', label: 'Dedicated Support' },
+  { value: '6,500+', label: 'Active Creators' },
 ];
 
 export const ECOSYSTEM_CTA_DATA: EcosystemCTAContent = {

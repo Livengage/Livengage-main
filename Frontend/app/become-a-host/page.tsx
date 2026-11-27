@@ -51,7 +51,7 @@ const HOST_FAQS = [
   {
     question: 'How much can a live streaming host earn with Livengage?',
     answer:
-      'Earnings depend on your streaming hours, content engagement, and viewer gifting. Dedicated hosts streaming 2 to 3 hours daily typically earn between ₹25,000 and ₹75,000+ per month, with top-tier creators on Chill Chat (Chamet) and Vone App (Poppo Live) exceeding ₹1,50,000 monthly through direct virtual gifting, PK event bonuses, and private video call rewards.',
+      'Earnings depend entirely on your active streaming hours, content engagement, regional caller demand, and viewer gifting volume. On platforms like Chill Chat (Chamet India) and Vone App (Poppo Live), hosts earn Beans or Points (typically 10,000 units = $1 USD platform baseline) that convert into weekly UPI or Indian bank withdrawals once you reach the $10 minimum threshold. Livengage does not guarantee fixed monthly salaries.',
   },
   {
     question: 'Do I have to pay any registration or onboarding fees to join?',

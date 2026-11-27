@@ -38,9 +38,7 @@ export function BenefitCard({ layoutVariant = 'standard', icon, iconColorClass =
         </div>
         {icon && (
           <div className="hidden lg:block w-1/3 text-right" aria-hidden="true">
-            <span className="material-symbols-outlined text-[120px] opacity-20">
-              {icon}
-            </span>
+            <Icon name={icon} className="w-24 h-24 opacity-20" />
           </div>
         )}
       </div>
@@ -55,9 +53,7 @@ export function BenefitCard({ layoutVariant = 'standard', icon, iconColorClass =
           className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-sm mb-6"
           aria-hidden="true"
         >
-          <span className={`material-symbols-outlined ${iconColorClass} text-3xl`}>
-            {icon}
-          </span>
+          <Icon name={icon} className={`${iconColorClass} w-7 h-7`} />
         </div>
       )}
       <div>

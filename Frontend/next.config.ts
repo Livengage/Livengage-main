@@ -43,6 +43,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // 0. Non-www apex domain -> www canonical host in a single 301 hop
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'livengage.com',
+          },
+        ],
+        destination: 'https://www.livengage.com/:path*',
+        permanent: true,
+      },
+
       // 1. Broken subfolder footer relative links
       {
         source: '/blogs/agent-ecosystem',
@@ -153,7 +166,27 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
 
-      // 6. Old live blog URLs with random IDs & slugs to new canonical URLs (Section 2.3 & Task 1)
+      // 6. Exact full old live blog URLs (verified from live site) + wildcard safety fallbacks
+      {
+        source: '/blogs/livengage-camera-guide--di7bl9tg757iv0f67y1qys2r',
+        destination: '/blog/live-streaming-camera-setup-tips',
+        permanent: true,
+      },
+      {
+        source: '/blogs/a-practicaguide-to-building-a-successful-live-streaming-agency--e5uu012hylv4zwp79ev1hcqa',
+        destination: '/blog/how-to-build-a-live-streaming-agency',
+        permanent: true,
+      },
+      {
+        source: '/blogs/how-to-earn-on-chamet-app-a-host-guide--zz6oflbahujw7ks2l5fiejcv',
+        destination: '/blog/how-to-earn-on-chill-chat-chamet',
+        permanent: true,
+      },
+      {
+        source: '/blogs/how-to-start-streaming-build-an-audience-earn--eiw2h8vk3866catol3n6j9dl',
+        destination: '/blog/how-to-start-live-streaming-and-earn',
+        permanent: true,
+      },
       {
         source: '/blogs/livengage-camera-guide-:slug(.*)',
         destination: '/blog/live-streaming-camera-setup-tips',

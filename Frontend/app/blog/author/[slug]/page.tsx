@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { BreadcrumbJsonLd, PersonJsonLd } from '@/components/JsonLd';
 import { DEFAULT_BLOGS } from '@/data/blogs';
 import { ShieldCheck, Calendar, ArrowRight, ArrowLeft, Award, Sparkles } from 'lucide-react';
 
@@ -37,6 +37,12 @@ export default async function AuthorPage({ params }: Props) {
   return (
     <main className="min-h-screen bg-background pt-32 pb-24">
       <BreadcrumbJsonLd items={breadcrumbs} />
+      <PersonJsonLd
+        name={authorName}
+        jobTitle="Senior Talent Strategist & Live Streaming Monetization Advisor"
+        description="Senior Talent Strategist at Livengage focusing on creator onboarding, algorithm visibility, studio lighting setups, and transparent weekly payouts on Chill Chat (Chamet), Vone App (Poppo Live), and Niki Live."
+        url={`https://www.livengage.com/blog/author/${slug}`}
+      />
 
       <div className="px-6 md:px-12 max-w-5xl mx-auto">
         <Link

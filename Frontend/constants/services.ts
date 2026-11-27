@@ -79,9 +79,9 @@ export const PARTNER_APPS_SECTION = {
 };
 
 export const SERVICES_STATS = [
-  { value: '10k+', label: 'Active Streamers' },
-  { value: '24/7', label: 'Priority Support' },
-  { value: '5k+', label: 'Global Agents' },
+  { value: '6,500+', label: 'Active Creators' },
+  { value: '50+', label: 'Countries' },
+  { value: '20+', label: 'Partner Platforms' },
 ];
 
 export const SERVICES_CTA = {

@@ -31,9 +31,7 @@ export function StrategicAnalytics({
                         : 'bg-tertiary-fixed text-tertiary'
                     }`}
                   >
-                    <span className="material-symbols-outlined" aria-hidden="true">
-                      {feature.icon}
-                    </span>
+                    <Icon name={feature.icon} className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-headline-lg text-body-lg font-bold text-on-surface dark:text-white transition-colors">
@@ -69,9 +67,7 @@ export function StrategicAnalytics({
               <div className="w-32 h-32 rounded-full border-4 border-primary/20 flex items-center justify-center relative">
                 <div className="w-24 h-24 rounded-full border border-tertiary/40 animate-[spin_10s_linear_infinite]" />
                 <div className="absolute inset-0 rounded-full border border-secondary/30 animate-[spin_15s_linear_infinite_reverse]" />
-                <span className="material-symbols-outlined text-4xl text-primary/50 absolute">
-                  radar
-                </span>
+                <Icon name="radar" className="w-9 h-9 text-primary/50 absolute" />
               </div>
             </div>
           </div>

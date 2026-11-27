@@ -36,9 +36,7 @@ export function GrowthHero({
                 className="bg-primary text-white px-8 py-4 rounded-xl font-headline-lg text-body-lg shadow-lg hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 hover:-translate-y-1 active:scale-95 group"
               >
                 {primaryButtonText}{' '}
-                <span className="material-symbols-outlined transition-transform group-hover:translate-x-1" aria-hidden="true">
-                  trending_up
-                </span>
+                <Icon name="trending_up" className="transition-transform group-hover:translate-x-1 w-5 h-5" />
               </Link>
             )}
             {secondaryButtonText && (

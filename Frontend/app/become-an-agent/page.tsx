@@ -181,7 +181,7 @@ export default async function BecomeAnAgentPage() {
               <img
                 alt="Live streaming agency leadership and analytics"
                 className="w-full h-full object-cover"
-                src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=2000&auto=format&fit=crop"
+                src="https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1200&auto=format&fit=crop"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/50 to-transparent pointer-events-none"></div>
             </div>
@@ -320,7 +320,7 @@ export default async function BecomeAnAgentPage() {
                     Gold Agency (20 – 50 Active Hosts)
                   </h3>
                   <p className="text-sm text-on-surface-variant dark:text-[#94A3B8] leading-relaxed">
-                    Earn an 10% – 14% override plus monthly milestone recruitment rewards. Typical revenue: <strong>₹1,50,000 – ₹3,50,000 / month</strong>.
+                    Earn tiered platform commission overrides (typically 10% – 14% at mid-tier volume) funded directly by the platform. Exact monthly commission depends on active host Beans/Points volume.
                   </p>
                 </div>
               </div>

@@ -25,6 +25,10 @@ export function ServiceCard({
   staggered = false,
 }: ServiceCardProps) {
   const isPrimary = variant === 'primary';
+  const descriptiveLinkText =
+    !linkText || linkText.trim().toLowerCase() === 'learn more'
+      ? `Explore ${title}`
+      : linkText;
 
   return (
     <div
@@ -75,9 +79,9 @@ export function ServiceCard({
           'inline-flex items-center gap-2 font-bold group',
           isPrimary ? 'text-on-primary' : 'text-primary'
         )}
-        aria-label={`${linkText} — ${title}`}
+        aria-label={`${descriptiveLinkText} — ${title}`}
       >
-        {linkText}
+        {descriptiveLinkText}
         <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
       </Link>
     </div>

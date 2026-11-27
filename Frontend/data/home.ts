@@ -9,8 +9,8 @@ export const HOME_PAGE_DATA = {
     primaryCtaHref: '/become-a-host',
     secondaryCtaLabel: 'Become an Agent',
     secondaryCtaHref: '/become-an-agent',
-    creatorCount: '10,000+',
-    earningsAmount: '$2.5M+',
+    creatorCount: '6,500+',
+    earningsAmount: 'Weekly',
     heroImage: { url: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80', alternativeText: 'Streamer setup' },
     avatars: [
       { url: 'https://i.pravatar.cc/150?u=10' },

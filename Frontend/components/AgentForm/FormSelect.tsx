@@ -43,9 +43,7 @@ export const FormSelect = React.forwardRef<HTMLSelectElement, FormSelectProps>(
             ))}
           </select>
           <div className="absolute inset-y-0 right-4 flex items-center pointer-events-none text-on-surface-variant">
-            <span className="material-symbols-outlined" aria-hidden="true">
-              expand_more
-            </span>
+            <Icon name="expand_more" className="w-5 h-5" />
           </div>
         </div>
         {error && (

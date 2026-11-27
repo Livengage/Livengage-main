@@ -1,3 +1,4 @@
+import { Icon } from '@/components/ui/Icon';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
@@ -82,7 +83,7 @@ export function EcosystemHero({
             </div>
             <div className="h-12 w-[1px] bg-outline-variant/50"></div>
             <div className="text-center flex flex-col items-center">
-              <span className="material-symbols-outlined text-4xl text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>monitoring</span>
+              <Icon name="monitoring" className="w-9 h-9 text-primary" />
               <div className="text-on-surface-variant text-xs uppercase tracking-wider font-semibold mt-1">
                 Live Data
               </div>

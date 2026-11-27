@@ -38,9 +38,9 @@ export function Stats({ data }: Props) {
         {stats.map((stat, idx) => (
           <React.Fragment key={idx}>
             <div className="flex-1 min-w-[200px] text-center">
-              <h3 className="text-5xl font-bold font-display-md text-primary dark:text-white mb-1 dark:drop-shadow-[0_0_10px_rgba(124,58,237,0.5)]">
+              <div className="text-5xl font-bold font-display-md text-primary dark:text-white mb-1 dark:drop-shadow-[0_0_10px_rgba(124,58,237,0.5)]">
                 {stat.value}
-              </h3>
+              </div>
               <p className="text-xs font-label-md uppercase tracking-widest text-on-surface-variant">
                 {stat.label}
               </p>

@@ -19,9 +19,7 @@ export function FeatureCard({ icon, title, description }: FeatureCardProps) {
         className="w-14 h-14 rounded-xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-[#A78BFA] mb-6 shadow-inner relative z-10 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300"
         aria-hidden="true"
       >
-        <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>
-          {displayIcon}
-        </span>
+        <Icon name={displayIcon} className="w-7 h-7" />
       </div>
       
       {title && <h3 className="font-bold text-xl mb-3 text-on-surface dark:text-white relative z-10 group-hover:text-primary dark:group-hover:text-[#A78BFA] transition-colors">{title}</h3>}

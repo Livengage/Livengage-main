@@ -52,9 +52,7 @@ export function ApplicationSection({ data }: ApplicationSectionProps) {
                     {/* Glowing Timeline Node */}
                     <div className="absolute -left-[25px] top-0 w-12 h-12 rounded-full bg-[#F8FAFC] dark:bg-[#0B0114] flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_20px_rgba(124,58,237,0.3)] transition-all duration-300 z-10">
                       <div className="w-10 h-10 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-[#A78BFA] shadow-inner">
-                        <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                          {displayIcon}
-                        </span>
+                        <Icon name={displayIcon} className="w-5 h-5" />
                       </div>
                     </div>
                     

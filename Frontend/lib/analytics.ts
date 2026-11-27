@@ -1,13 +1,15 @@
 'use client';
 
 /**
- * GA4 and GTM conversion event tracking
- * Audit Section 3.7 & Task 12:
+ * GA4, GTM, and optional Meta Pixel conversion event tracking
+ * Audit Section 3.7 & Phase 5:
  * host_form_submit, agent_form_submit, whatsapp_click, invite_link_click
- * MUST fire with an app parameter (chill_chat, vone, niki, bigo).
+ * fire with an app parameter (chill_chat, vone, niki, bigo) and deduplication guard.
  */
 
 export type TrackedApp = 'chill_chat' | 'vone' | 'niki' | 'bigo' | 'other' | 'general';
+
+const recentEvents = new Map<string, number>();
 
 export function normalizeAppParameter(app?: string): TrackedApp {
   if (!app) return 'general';
@@ -22,23 +24,34 @@ export function normalizeAppParameter(app?: string): TrackedApp {
 export function trackEvent(eventName: string, params: Record<string, any> = {}) {
   if (typeof window === 'undefined') return;
 
+  // Prevent duplicate event firing within 500ms for the same event + app
+  const dedupeKey = `${eventName}:${params.app || 'general'}:${params.source || ''}`;
+  const now = Date.now();
+  const lastFired = recentEvents.get(dedupeKey) || 0;
+  if (now - lastFired < 500) return;
+  recentEvents.set(dedupeKey, now);
+
   try {
-    // GA4 gtag
+    // GA4 gtag (pushes to dataLayer internally without duplicating custom GTM events)
     if (typeof (window as any).gtag === 'function') {
       (window as any).gtag('event', eventName, params);
-      console.log(`[GA4 Event] ${eventName}:`, params);
-    }
-
-    // GTM dataLayer
-    if (Array.isArray((window as any).dataLayer)) {
+    } else if (Array.isArray((window as any).dataLayer)) {
       (window as any).dataLayer.push({
         event: eventName,
         ...params,
       });
-      console.log(`[DataLayer Event] ${eventName}:`, params);
     }
-  } catch (err) {
-    console.warn('[Analytics] Track event failed:', eventName, err);
+
+    // Optional Meta Pixel standard event mapping (fires only if real Pixel ID is active)
+    if (typeof (window as any).fbq === 'function') {
+      if (eventName === 'host_form_submit' || eventName === 'agent_form_submit') {
+        (window as any).fbq('track', 'Lead', { content_name: eventName, app: params.app || 'general' });
+      } else if (eventName === 'whatsapp_click') {
+        (window as any).fbq('track', 'Contact', { app: params.app || 'general', source: params.source || 'button' });
+      }
+    }
+  } catch {
+    // Analytics must never interrupt user actions
   }
 }
 
@@ -64,7 +77,11 @@ export function trackAgentFormSubmit(data?: Record<string, any>) {
 
 export function trackWhatsAppClick(appOrSource?: string, explicitSource?: string) {
   const appParam = normalizeAppParameter(appOrSource);
-  const source = explicitSource || (appOrSource && !['chill_chat', 'vone', 'niki', 'bigo'].includes(appParam) ? appOrSource : 'floating_button');
+  const source =
+    explicitSource ||
+    (appOrSource && !['chill_chat', 'vone', 'niki', 'bigo'].includes(appParam)
+      ? appOrSource
+      : 'floating_button');
   trackEvent('whatsapp_click', {
     app: appParam,
     source,

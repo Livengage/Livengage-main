@@ -64,9 +64,7 @@ export function RevenueArchitecture({
               
               <div className="mt-stack-lg p-6 bg-surface-container/50 dark:bg-white/5 rounded-xl border border-outline-variant/30 dark:border-white/10 transition-colors">
                 <div className="flex items-center gap-4">
-                  <span className="material-symbols-outlined text-primary text-4xl" aria-hidden="true">
-                    monitoring
-                  </span>
+                  <Icon name="monitoring" className="text-primary w-9 h-9" />
                   <div>
                     <div className="font-bold text-on-surface dark:text-white">Global Network Tracking</div>
                     <p className="text-sm text-on-surface-variant dark:text-white/70">

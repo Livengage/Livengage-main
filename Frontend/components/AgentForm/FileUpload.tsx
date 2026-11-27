@@ -88,9 +88,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ name, label, accept }) =
           </div>
         ) : (
           <>
-            <span className="material-symbols-outlined text-primary text-3xl pointer-events-none">
-              upload_file
-            </span>
+            <Icon name="upload_file" className="text-primary w-7 h-7 pointer-events-none" />
             <span className="text-on-surface-variant pointer-events-none text-center">
               Drag and drop your file here, or click to browse
             </span>

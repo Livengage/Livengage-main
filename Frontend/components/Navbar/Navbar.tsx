@@ -33,8 +33,27 @@ export function Navbar() {
     };
   }, [isMobileMenuOpen]);
 
-  const pathname = usePathname();
-  const isHindi = pathname?.startsWith('/hi');
+  const pathname = usePathname() || '/';
+  const isHindi = pathname === '/hi' || pathname.startsWith('/hi/');
+
+  const pairedLangHref = (() => {
+    const enToHi: Record<string, string> = {
+      '/': '/hi',
+      '/vone-app-agency': '/hi/vone-app-agency',
+      '/chill-chat-agency': '/hi/chill-chat-agency',
+      '/blog/what-is-chill-chat-chamet-app': '/hi/blog/chill-chat-kya-hai',
+      '/blog/vone-app-poppo-live-real-or-fake': '/hi/blog/vone-app-kya-hai',
+    };
+    const hiToEn: Record<string, string> = {
+      '/hi': '/',
+      '/hi/vone-app-agency': '/vone-app-agency',
+      '/hi/chill-chat-agency': '/chill-chat-agency',
+      '/hi/blog/chill-chat-kya-hai': '/blog/what-is-chill-chat-chamet-app',
+      '/hi/blog/vone-app-kya-hai': '/blog/vone-app-poppo-live-real-or-fake',
+    };
+    if (isHindi) return hiToEn[pathname] || '/';
+    return enToHi[pathname] || '/hi';
+  })();
 
   const navLinks = [
     { name: isHindi ? 'होम' : 'Home', href: isHindi ? '/hi' : '/' },
@@ -97,13 +116,13 @@ export function Navbar() {
             })}
           </div>
           <div className="flex items-center gap-2 md:gap-4">
-            {/* Language Switcher per Task 16 */}
+            {/* Language Switcher (reciprocal EN <-> HI pairs, zero IP redirect) */}
             <Link
-              href={isHindi ? '/' : '/hi'}
+              href={pairedLangHref}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-outline-variant/50 text-xs font-bold text-on-surface hover:text-primary dark:text-white transition-colors"
               title={isHindi ? 'Switch to English' : 'हिंदी में देखें'}
             >
-              <Globe className="w-3.5 h-3.5" />
+              <Globe className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{isHindi ? 'EN' : 'हिन्दी'}</span>
             </Link>
 
@@ -158,7 +177,7 @@ export function Navbar() {
             })}
             <div className="pt-4 flex flex-col gap-4">
               <Link
-                href={isHindi ? '/' : '/hi'}
+                href={pairedLangHref}
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="flex items-center gap-2 text-sm font-bold text-primary dark:text-white"
               >

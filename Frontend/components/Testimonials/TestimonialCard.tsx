@@ -1,4 +1,4 @@
-import { Icon } from '@/components/ui/Icon';
+import { Star } from 'lucide-react';
 import Image from 'next/image';
 import type { TestimonialProps } from './Testimonials.types';
 
@@ -22,15 +22,13 @@ export function TestimonialCard({
       className="glass-card p-8 rounded-[2rem] flex flex-col gap-6 reveal-on-scroll"
       aria-label={`Testimonial from ${author}`}
     >
-      {/* Star rating */}
+      {/* Star rating (inline SVG instead of icon font text) */}
       <div
-        className="flex text-primary"
+        className="flex gap-1 text-primary"
         aria-label={`${rating} out of 5 stars`}
       >
         {Array.from({ length: rating }).map((_, i) => (
-          <span key={i} className="material-symbols-outlined" aria-hidden="true">
-            star
-          </span>
+          <Star key={i} className="w-5 h-5 fill-current" aria-hidden="true" />
         ))}
       </div>
 

@@ -7,17 +7,17 @@ export function TrustComplianceSection() {
   const complianceFeatures = [
     {
       icon: ShieldCheck,
-      title: 'Official Platform Authorization',
+      title: 'Direct Agency Representation',
       description:
-        'Direct Tier-1 contracts on Chill Chat (Chamet), Vone App (Poppo Live), and Niki Live with VIP badges and zero middleman fee deductions.',
-      tag: 'Direct Contract',
+        'Verified host onboarding on Chill Chat (Chamet India), Vone App (Poppo Live), Niki Live, Chamet Global, and Bigo Live with zero middleman deductions.',
+      tag: 'Direct Onboarding',
     },
     {
       icon: CreditCard,
-      title: 'Automated Weekly Settlements',
+      title: 'Structured Weekly Settlements',
       description:
-        'Transparent weekly earnings delivered directly to your bank account, UPI, or Payoneer across 50+ global countries with zero delays.',
-      tag: 'Fast Payouts',
+        'Transparent weekly payout guidance via Indian UPI, IMPS/NEFT bank transfer, or Payoneer across 50+ supported countries.',
+      tag: 'Weekly Payouts',
     },
     {
       icon: Headphones,
@@ -37,10 +37,11 @@ export function TrustComplianceSection() {
 
   const partnerPills = [
     { name: 'Vone App (Poppo Live)', href: '/vone-app-agency', active: true },
-    { name: 'Chill Chat (Chamet)', href: '/chill-chat-agency', active: true },
+    { name: 'Chill Chat (Chamet India)', href: '/chill-chat-agency', active: true },
     { name: 'Niki Live', href: '/niki-live-agency', active: true },
-    { name: 'Bigo Live', href: '/services', active: true },
-    { name: 'Crush Live', href: '/services', active: true },
+    { name: 'Chamet Agency (Global)', href: '/chamet-agency', active: true },
+    { name: 'Bigo Live', href: '/bigo-live-agency', active: true },
+    { name: 'Compare Earning Apps', href: '/earning-apps', active: true },
   ];
 
   return (
@@ -99,11 +100,11 @@ export function TrustComplianceSection() {
         {/* Live Streaming App Quick Links Strip */}
         <div className="glass-card p-8 rounded-3xl border border-outline-variant/30 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="text-center md:text-left">
-            <h4 className="font-bold text-lg text-on-surface dark:text-white mb-1">
-              Explore Our Official Platform Partnerships
-            </h4>
+            <h3 className="font-bold text-lg text-on-surface dark:text-white mb-1">
+              Explore Our Partner Streaming Apps
+            </h3>
             <p className="text-xs text-on-surface-variant dark:text-[#94A3B8]">
-              Direct contracts, dedicated support managers, and weekly verified payouts.
+              Dedicated host onboarding, mentor support, and verified weekly payout guidance.
             </p>
           </div>
 

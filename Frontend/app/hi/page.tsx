@@ -21,26 +21,26 @@ const HINDI_FAQS = [
       'बिल्कुल नहीं। Livengage में होस्ट या सब-एजेंट बनना 100% मुफ्त है। कभी भी किसी भी एजेंट को कोई रजिस्ट्रेशन फीस न दें।',
   },
   {
-    question: 'एजेंसी पार्टनर (सब-एजेंट) बनकर कितनी कमाई हो सकती है?',
+    question: 'एजेंसी पार्टनर (सब-एजेंट) बनकर कमाई कैसे होती है?',
     answer:
-      'सब-एजेंट अपने द्वारा जोड़े गए होस्ट्स की कमाई पर 10% से 20% तक का ऑफिशियल कमीशन प्राप्त करते हैं। 20-50 होस्ट्स की टीम बनाकर आप महीने का ₹50,000 से ₹2,50,000+ तक कमा सकते हैं।',
+      'सब-एजेंट अपने द्वारा जोड़े गए और प्रशिक्षित किए गए होस्ट्स की कुल वेरिफाइड कमाई पर प्लेटफॉर्म द्वारा दिया जाने वाला टियर्ड कमीशन प्राप्त करते हैं। यह कमीशन प्लेटफॉर्म द्वारा दिया जाता है और होस्ट की कमाई से नहीं काटा जाता।',
   },
 ];
 
 const PARTNER_APPS = [
   {
     name: 'Vone App (Poppo Live)',
-    desc: 'भारत में सबसे लोकप्रिय वीडियो ब्रॉडकास्टिंग और पार्टी रूम ऐप। दैनिक व साप्ताहिक UPI भुगतान।',
-    link: '/vone-app-agency',
+    desc: 'भारत में लोकप्रिय वीडियो ब्रॉडकास्टिंग और पार्टी रूम ऐप। साप्ताहिक UPI व बैंक भुगतान।',
+    link: '/hi/vone-app-agency',
   },
   {
     name: 'Chill Chat (Chamet)',
-    desc: '1-ऑन-1 वीडियो कॉल और प्राइवेट चैट के लिए बेहतरीन अर्निंग ऐप। उच्च डॉलर प्रति घंटा कमाई।',
-    link: '/chill-chat-agency',
+    desc: '1-ऑन-1 वीडियो कॉल और लाइव स्ट्रीमिंग के लिए भारत का प्रमुख प्लेटफॉर्म। साप्ताहिक UPI/बैंक पेआउट।',
+    link: '/hi/chill-chat-agency',
   },
   {
     name: 'Niki Live',
-    desc: 'शुरुआती क्रिएटर्स और ऑडियो/वीडियो टॉक शो होस्ट्स के लिए सबसे आसान और सुरक्षित प्लेटफॉर्म।',
+    desc: 'शुरुआती क्रिएटर्स और ऑडियो/वीडियो पार्टी रूम होस्ट्स के लिए सरल और सुरक्षित प्लेटफॉर्म।',
     link: '/niki-live-agency',
   },
 ];
@@ -128,6 +128,28 @@ export default function HindiHomePage() {
         </div>
       </section>
 
+      {/* Hindi Guides */}
+      <section className="px-6 md:px-12 max-w-7xl mx-auto py-8">
+        <div className="glass-card p-8 rounded-3xl border border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 className="font-display-md text-2xl font-bold text-on-surface dark:text-white mb-2">
+              हिंदी होस्ट गाइड्स (Hindi Guides)
+            </h2>
+            <p className="text-sm text-on-surface-variant">
+              ऐप की सही जानकारी, सुरक्षा नियम और UPI पेआउट गाइड हिंदी में पढ़ें।
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/hi/blog/chill-chat-kya-hai" className="px-5 py-2.5 rounded-full border border-primary/40 text-primary font-bold text-sm hover:bg-primary/10 transition-colors">
+              Chill Chat (Chamet) Kya Hai?
+            </Link>
+            <Link href="/hi/blog/vone-app-kya-hai" className="px-5 py-2.5 rounded-full border border-primary/40 text-primary font-bold text-sm hover:bg-primary/10 transition-colors">
+              Vone App Kya Hai?
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* FAQs */}
       <section className="px-6 md:px-12 max-w-4xl mx-auto py-16">
         <h2 className="font-display-md text-3xl font-bold text-center text-on-surface dark:text-white mb-10">
@@ -141,6 +163,9 @@ export default function HindiHomePage() {
             </div>
           ))}
         </div>
+        <p className="mt-8 text-xs text-on-surface-variant text-center leading-relaxed">
+          आय अस्वीकरण: क्रिएटर और एजेंट की आय स्ट्रीमिंग समय, दर्शकों की सहभागिता और वर्चुअल गिफ्ट्स पर निर्भर करती है। Livengage किसी निश्चित कमाई की गारंटी नहीं देता और जॉइनिंग 100% मुफ्त है।
+        </p>
       </section>
     </main>
   );

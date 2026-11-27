@@ -67,8 +67,21 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
     console.warn('[BlogsPage] Strapi fetch failed, using curated blogs:', err);
   }
 
+  const activeCategory = (resolvedSearchParams.category || 'all').toLowerCase();
+
+  const categoryMatches = (blog: BlogPost, cat: string) => {
+    if (cat === 'all') return true;
+    const hay = `${blog.title} ${blog.slug} ${blog.excerpt}`.toLowerCase();
+    if (cat === 'vone') return hay.includes('vone') || hay.includes('poppo');
+    if (cat === 'chill-chat') return hay.includes('chill chat') || hay.includes('chamet');
+    if (cat === 'niki') return hay.includes('niki');
+    if (cat === 'agency') return hay.includes('agency') || hay.includes('dashboard') || hay.includes('commission');
+    if (cat === 'technical') return hay.includes('camera') || hay.includes('setup') || hay.includes('beginner');
+    return true;
+  };
+
   // Use curated high-quality blogs as the baseline
-  const allBlogs: BlogPost[] = DEFAULT_BLOGS;
+  const allBlogs: BlogPost[] = DEFAULT_BLOGS.filter((b) => categoryMatches(b, activeCategory));
   const totalBlogs = allBlogs.length;
   const totalPages = Math.max(1, Math.ceil(totalBlogs / PAGE_SIZE));
 
@@ -90,12 +103,12 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
   ];
 
   const categories = [
-    'All Insights',
-    'Vone App (Poppo)',
-    'Chill Chat (Chamet)',
-    'Niki Live',
-    'Agency Building',
-    'Technical Setup',
+    { label: 'All Insights', key: 'all' },
+    { label: 'Vone App (Poppo)', key: 'vone' },
+    { label: 'Chill Chat (Chamet)', key: 'chill-chat' },
+    { label: 'Niki Live', key: 'niki' },
+    { label: 'Agency Building', key: 'agency' },
+    { label: 'Technical Setup', key: 'technical' },
   ];
 
   return (
@@ -132,18 +145,19 @@ export default async function BlogsPage({ searchParams }: BlogsPageProps) {
 
         {/* Category Filters */}
         <div className="flex flex-wrap gap-3 mb-12">
-          {categories.map((cat, idx) => (
-            <span
-              key={cat}
+          {categories.map((cat) => (
+            <Link
+              key={cat.key}
+              href={cat.key === 'all' ? '/blog' : `/blog?category=${cat.key}`}
               className={cn(
                 'px-5 py-2.5 rounded-full text-sm font-semibold transition-all cursor-pointer select-none',
-                idx === 0
+                activeCategory === cat.key
                   ? 'bg-primary text-white shadow-md shadow-primary/25'
                   : 'glass-card border border-outline-variant/30 dark:border-white/10 text-on-surface dark:text-white/80 hover:text-primary hover:border-primary/40'
               )}
             >
-              {cat}
-            </span>
+              {cat.label}
+            </Link>
           ))}
         </div>
 

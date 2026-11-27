@@ -36,13 +36,7 @@ export function ScoutingProcess({ steps }: ScoutingProcessProps) {
                   <div
                     className={`w-16 h-16 rounded-2xl ${bgClass} flex items-center justify-center mb-8 shadow-inner dark:shadow-[0_0_15px_rgba(255,255,255,0.1)]`}
                   >
-                    <span
-                      className="material-symbols-outlined text-4xl"
-                      style={step.icon === 'verified' ? { fontVariationSettings: "'FILL' 1" } : {}}
-                      aria-hidden="true"
-                    >
-                      {step.icon}
-                    </span>
+                    <Icon name={step.icon} className="w-9 h-9" />
                   </div>
                   <div className={`${textClass} font-bold text-headline-lg mb-2 opacity-50`}>
                     {step.number}

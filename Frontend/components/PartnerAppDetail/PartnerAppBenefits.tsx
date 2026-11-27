@@ -29,9 +29,7 @@ export function PartnerAppBenefits({ data }: { data: any }) {
 
                 {displayIcon && (
                   <div className={`w-16 h-16 rounded-2xl bg-primary/10 dark:bg-white/5 border border-primary/20 dark:border-white/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500 ${iconColor}`}>
-                    <span className="material-symbols-outlined text-3xl drop-shadow-md">
-                      {displayIcon}
-                    </span>
+                    <Icon name={displayIcon} className="w-7 h-7 drop-shadow-md" />
                   </div>
                 )}
                 {benefit.title && (

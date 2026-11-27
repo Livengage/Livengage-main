@@ -74,10 +74,17 @@ export async function strapiFetch<T>(
  */
 export function getMediaUrl(url: string | null | undefined): string | null {
   if (!url) return null;
-  
-  if (url.startsWith('http') || url.startsWith('//')) {
+
+  if (
+    url.startsWith('http') ||
+    url.startsWith('//') ||
+    url.startsWith('/og/') ||
+    url.startsWith('/og-image') ||
+    url.startsWith('/Dark.') ||
+    url.startsWith('/Light.')
+  ) {
     return url;
   }
-  
+
   return `${STRAPI_URL}${url}`;
 }

@@ -21,12 +21,28 @@ export const metadata: Metadata = {
     'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
   alternates: {
     canonical: 'https://www.livengage.com',
+    languages: {
+      'en-IN': 'https://www.livengage.com',
+      'hi-IN': 'https://www.livengage.com/hi',
+      en: 'https://www.livengage.com',
+      'x-default': 'https://www.livengage.com',
+    },
   },
   openGraph: {
     title: 'Livengage – Live Streaming Agency for Hosts & Agents',
     description:
       'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
     url: 'https://www.livengage.com',
+    siteName: 'Livengage',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Livengage – Live Streaming Agency for Hosts & Agents',
+      },
+    ],
+    locale: 'en_IN',
     type: 'website',
   },
   twitter: {
@@ -34,6 +50,7 @@ export const metadata: Metadata = {
     title: 'Livengage – Live Streaming Agency for Hosts & Agents',
     description:
       'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
+    images: ['/og-image.png'],
   },
 };
 

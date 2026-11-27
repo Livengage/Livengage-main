@@ -47,6 +47,14 @@ const APPS_LIST = [
     minRequirements: 'Smartphone with front camera, 18+ years of age',
   },
   {
+    name: 'Chamet Agency (Global)',
+    slug: '/chamet-agency',
+    earningModel: 'International 1-on-1 Video Calls, Live Gifts & Sub-Agency Overrides',
+    payoutSpeed: 'Weekly via Payoneer, Epay, GCash (PH) & USDT',
+    bestFor: 'International creators outside India (Philippines, Middle East, Europe)',
+    minRequirements: '18+ verified international ID, HD front camera, stable Wi-Fi/4G',
+  },
+  {
     name: 'Bigo Live',
     slug: '/bigo-live-agency',
     earningModel: 'Monthly Bean Quotas, VIP Gifting, Agency Family Contests',
@@ -58,9 +66,9 @@ const APPS_LIST = [
 
 const EARNING_FAQS = [
   {
-    question: 'Which live streaming app pays the most in India?',
+    question: 'Which live streaming app is best for Indian hosts?',
     answer:
-      'Chill Chat (Chamet) and Vone App (Poppo Live) consistently offer the highest hourly earning potential in India for dedicated hosts, with top creators earning between ₹30,000 and ₹1,50,000+ monthly through 1-on-1 calls and PK gifting.',
+      'Chill Chat (Chamet India) and Vone App (Poppo Live India) are the two most popular Indian platforms for hosts seeking UPI and Indian bank payouts, while Niki Live is ideal for beginners who enjoy group audio and video party rooms. Individual earnings depend on streaming hours and audience gifting.',
   },
   {
     question: 'Can I stream on multiple live earning apps at the same time?',
@@ -145,7 +153,7 @@ export default function EarningAppsPage() {
                   href="/become-a-host"
                   className="px-5 py-2.5 rounded-full btn-gradient text-white text-xs font-bold"
                 >
-                  Apply to Stream
+                  Join via Livengage
                 </Link>
               </div>
             </div>
@@ -167,6 +175,9 @@ export default function EarningAppsPage() {
               </div>
             ))}
           </div>
+          <p className="mt-8 text-xs text-on-surface-variant text-center leading-relaxed">
+            Income Disclaimer: Creator and agency earnings depend on active broadcast hours, audience engagement, and platform gifting rules. Livengage does not guarantee fixed monthly salaries; registration is 100% free.
+          </p>
         </div>
       </section>
     </main>

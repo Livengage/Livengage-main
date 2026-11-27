@@ -38,9 +38,7 @@ export function PartnerAppTools({ data }: { data: any }) {
             >
               {displayIcon && (
                 <div className={`w-16 h-16 ${bgColors[colorIdx]} rounded-2xl flex items-center justify-center mb-8 border border-white/10 group-hover:scale-110 transition-transform duration-500`}>
-                  <span className={`material-symbols-outlined ${textColors[colorIdx]} text-3xl drop-shadow-md`}>
-                    {displayIcon}
-                  </span>
+                  <Icon name={displayIcon} className={`${textColors[colorIdx]} w-7 h-7 drop-shadow-md`} />
                 </div>
               )}
               {tool.title && (

@@ -26,9 +26,7 @@ export function PartnerAppTechReqs({ data }: { data: any }) {
                   <tr key={req.id || idx} className="hover:bg-surface-container-lowest dark:hover:bg-white/5 transition-colors duration-300">
                     <td className="py-5 px-8 font-medium flex items-center gap-3">
                       {req.icon && (
-                        <span className="material-symbols-outlined text-[20px] text-primary drop-shadow-md">
-                          {req.icon}
-                        </span>
+                        <Icon name={req.icon} className="w-5 h-5 text-primary drop-shadow-md" />
                       )}
                       <span className="text-on-background dark:text-white font-semibold">{req.componentName}</span>
                     </td>

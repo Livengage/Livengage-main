@@ -18,9 +18,7 @@ export function PartnerHero({ data }: PartnerHeroProps) {
         <div className="max-w-3xl">
           {data.badge && (
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary font-label-md text-label-md mb-stack-md">
-              <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>
-                verified
-              </span>
+              <Icon name="verified" className="w-4 h-4" />
               {data.badge}
             </span>
           )}

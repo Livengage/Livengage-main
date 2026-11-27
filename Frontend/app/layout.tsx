@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, Plus_Jakarta_Sans } from 'next/font/google';
+import { headers } from 'next/headers';
 import Script from 'next/script';
 import { ScrollRevealProvider } from '@/components/ui/ScrollRevealProvider';
 import { Navbar } from '@/components/Navbar';
@@ -26,6 +27,21 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 /* ── SEO Metadata ─────────────────────────────────────────────────────────── */
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
+const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+
+const verificationConfig: Metadata['verification'] =
+  googleVerification || bingVerification
+    ? {
+        ...(googleVerification ? { google: googleVerification } : {}),
+        ...(bingVerification ? { other: { 'msvalidate.01': bingVerification } } : {}),
+      }
+    : undefined;
+
+const isStagingDeployment =
+  Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.livengage.com'),
   title: {
@@ -38,6 +54,7 @@ export const metadata: Metadata = {
     canonical: 'https://www.livengage.com',
     languages: {
       'en-IN': 'https://www.livengage.com',
+      'hi-IN': 'https://www.livengage.com/hi',
       'en': 'https://www.livengage.com',
       'x-default': 'https://www.livengage.com',
     },
@@ -66,31 +83,35 @@ export const metadata: Metadata = {
       'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
     images: ['/og-image.png'],
   },
-  verification: {
-    google: 'google-site-verification-placeholder',
-    other: {
-      'msvalidate.01': 'bing-site-verification-placeholder',
-    },
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  ...(verificationConfig ? { verification: verificationConfig } : {}),
+  robots: isStagingDeployment
+    ? {
+        index: false,
+        follow: false,
+      }
+    : {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          'max-video-preview': -1,
+          'max-image-preview': 'large',
+          'max-snippet': -1,
+        },
+      },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const hdrs = await headers();
+  const pathname = hdrs.get('x-pathname') || '';
+  const htmlLang = pathname === '/hi' || pathname.startsWith('/hi/') ? 'hi' : 'en';
+
   return (
     <html
-      lang="en"
+      lang={htmlLang}
       className={`${inter.variable} ${plusJakartaSans.variable} scroll-smooth`}
       suppressHydrationWarning
     >
@@ -135,6 +156,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Analytics 4 */}
+
+        {/* Meta Pixel (activates automatically once NEXT_PUBLIC_META_PIXEL_ID is provided) */}
+        {metaPixelId && (
+          <Script
+            id="meta-pixel"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','${metaPixelId}');fbq('track','PageView');`,
+            }}
+          />
+        )}
       </head>
       <body className="bg-background text-on-surface font-body-md mesh-gradient overflow-x-hidden">
         {/* Google Tag Manager (noscript) */}

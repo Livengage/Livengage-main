@@ -33,7 +33,7 @@ export function Hero({ data }: Props) {
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant dark:glass-card dark:border-none mb-8">
             <span className="flex h-2 w-2 rounded-full bg-primary dark:bg-secondary-container animate-pulse dark:shadow-[0_0_8px_rgba(218,38,118,0.8)]"></span>
             <span className="text-[12px] font-bold uppercase tracking-widest text-primary dark:text-on-surface-variant">
-              Official Live Streaming Agency
+              Verified Live Streaming Agency
             </span>
           </div>
 
@@ -109,7 +109,7 @@ export function Hero({ data }: Props) {
                 <span className="flex h-3 w-3 rounded-full bg-red-500 animate-pulse"></span>
                 <span className="font-bold tracking-wider text-sm">LIVE NOW</span>
               </div>
-              <p className="font-display-lg text-2xl font-bold">Join the top 1% of creators</p>
+              <p className="font-display-lg text-2xl font-bold">Go live with dedicated agency coaching</p>
             </div>
           </div>
         )}

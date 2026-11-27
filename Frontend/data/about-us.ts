@@ -62,8 +62,8 @@ export const ABOUT_US_PAGE_DATA = {
       },
       {
         year: '2023',
-        title: 'Industry Leaders',
-        description: 'Surpassed 10,000 active creators and launched our proprietary growth analytics dashboard.',
+        title: 'Creator Network Growth',
+        description: 'Grew our international creator community across India, Southeast Asia, and the Middle East with structured host training and transparent weekly payouts.',
         image: { url: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
         color: 'tertiary',
         layout: 'left'
@@ -71,9 +71,9 @@ export const ABOUT_US_PAGE_DATA = {
       {
         year: '2025',
         title: 'The Future of Live',
-        description: 'Setting new standards in digital broadcasting with state-of-the-art production studios across three continents.',
-        statValue: '$50M+',
-        statLabel: 'Creator Earnings',
+        description: 'Supporting 6,500+ active creators across 50+ countries with 24/7 multilingual mentorship and free host onboarding.',
+        statValue: '6,500+',
+        statLabel: 'Active Creators',
         color: 'primary',
         layout: 'right'
       }
@@ -115,6 +115,6 @@ export const ABOUT_US_PAGE_DATA = {
     primaryCtaLabel: 'Apply as Creator',
     primaryCtaHref: '/become-a-host',
     secondaryCtaLabel: 'Contact Us',
-    secondaryCtaHref: '/contact'
+    secondaryCtaHref: '/contact-us'
   }
 };

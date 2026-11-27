@@ -73,7 +73,7 @@ export function WebSiteJsonLd() {
       target: 'https://www.livengage.com/blog?q={search_term_string}',
       'query-input': 'required name=search_term_string',
     },
-    inLanguage: ['en-IN', 'en'],
+    inLanguage: ['en-IN', 'hi-IN', 'en'],
   };
 
   return (
@@ -152,7 +152,9 @@ export function ArticleJsonLd({
   image,
   datePublished,
   dateModified,
-  authorName = 'Livengage Editorial Team',
+  authorName = 'Priya Sharma',
+  authorSlug = 'priya-sharma',
+  inLanguage = 'en-IN',
 }: {
   headline: string;
   description?: string;
@@ -161,10 +163,12 @@ export function ArticleJsonLd({
   datePublished?: string;
   dateModified?: string;
   authorName?: string;
+  authorSlug?: string;
+  inLanguage?: string;
 }) {
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    '@type': 'Article',
     headline,
     description: description || headline,
     url,
@@ -173,17 +177,91 @@ export function ArticleJsonLd({
       '@id': url,
     },
     image: image ? [image] : ['https://www.livengage.com/og-image.png'],
-    datePublished: datePublished || '2026-11-01T00:00:00Z',
-    dateModified: dateModified || datePublished || '2026-11-16T00:00:00Z',
+    datePublished: datePublished || '2026-08-17T10:00:00Z',
+    dateModified: dateModified || datePublished || '2026-11-27T12:00:00Z',
     author: {
       '@type': 'Person',
       name: authorName,
-      url: 'https://www.livengage.com/about-us',
+      url: `https://www.livengage.com/blog/author/${authorSlug}`,
     },
     publisher: {
       '@id': 'https://www.livengage.com/#organization',
     },
-    inLanguage: 'en-IN',
+    inLanguage,
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/**
+ * Person Schema (Author Profile Page & Team Bios)
+ */
+export function PersonJsonLd({
+  name,
+  jobTitle,
+  description,
+  url,
+  image = 'https://www.livengage.com/og-image.png',
+}: {
+  name: string;
+  jobTitle: string;
+  description: string;
+  url: string;
+  image?: string;
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name,
+    jobTitle,
+    description,
+    url,
+    image,
+    worksFor: {
+      '@id': 'https://www.livengage.com/#organization',
+    },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/**
+ * VideoObject Schema for embedded partner app preview videos
+ */
+export function VideoObjectJsonLd({
+  name,
+  description,
+  thumbnailUrl,
+  contentUrl,
+  uploadDate = '2026-08-15T00:00:00Z',
+}: {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  contentUrl: string;
+  uploadDate?: string;
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name,
+    description,
+    thumbnailUrl: [thumbnailUrl],
+    contentUrl,
+    uploadDate,
+    publisher: {
+      '@id': 'https://www.livengage.com/#organization',
+    },
   };
 
   return (

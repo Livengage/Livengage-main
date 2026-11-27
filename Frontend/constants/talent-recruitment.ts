@@ -14,10 +14,10 @@ export const TALENT_HERO: TalentHeroContent = {
   primaryButtonText: 'Submit Application',
   secondaryButtonText: 'Learn More',
   imageUrl:
-    'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=2000&auto=format&fit=crop',
+    'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1200&auto=format&fit=crop',
   imageAlt:
-    'A charismatic streamer engaging with their audience in a high-tech studio with neon ambient lighting.',
-  retentionRate: '98%',
+    'A charismatic streamer engaging with their audience in a studio with soft ambient lighting.',
+  retentionRate: '100% Free',
 };
 
 export const SCOUTING_PROCESS_STEPS: ScoutingProcessStep[] = [

@@ -10,17 +10,20 @@ import {
   PartnerAppTiers,
   PartnerAppTestimonials,
   PartnerAppSteps,
-  PartnerAppFaq,
   PartnerAppSupport,
   PartnerAppTechReqs,
 } from '@/components/PartnerAppDetail';
+import { AppPageRichSections } from '@/components/PartnerAppDetail/AppPageRichSections';
 import {
   SoftwareApplicationJsonLd,
   BreadcrumbJsonLd,
   FaqJsonLd,
+  HowToJsonLd,
+  VideoObjectJsonLd,
 } from '@/components/JsonLd';
 import { PartnerApps } from '@/components/PartnerApps';
 import { FALLBACK_PARTNER_APPS } from '@/data/partner-apps';
+import { APP_RICH_CONTENT } from '@/data/app-pages-content';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
 
 export async function generateStaticParams() {
@@ -29,17 +32,15 @@ export async function generateStaticParams() {
     'chill-chat-agency',
     'niki-live-agency',
     'poppo-live-agency',
-    'partner-app',
-    'partner-app-1',
-    'partner-app-2',
-    'partner-app-3',
   ];
 
   try {
     const query = getAllPartnerAppsQuery();
     const res = await fetchAPI(`/api/partner-apps?${query}`);
     if (res && res.data) {
-      const dynamicSlugs = res.data.map((app: any) => app.slug);
+      const dynamicSlugs = res.data
+        .map((app: any) => app.slug)
+        .filter((s: string) => s && !s.startsWith('partner-app'));
       return Array.from(new Set([...staticSlugs, ...dynamicSlugs])).map((slug) => ({ slug }));
     }
   } catch (err) {
@@ -50,7 +51,6 @@ export async function generateStaticParams() {
 }
 
 async function getAppData(slug: string) {
-  // Check Strapi API first
   try {
     const query = getPartnerAppBySlugQuery(slug);
     const res = await fetchAPI(`/api/partner-apps?${query}`, { cache: 'no-store' });
@@ -61,7 +61,6 @@ async function getAppData(slug: string) {
     console.warn(`[getAppData] Strapi fetch failed for ${slug}, checking fallback:`, err);
   }
 
-  // Fallback to predefined data
   const fallback = FALLBACK_PARTNER_APPS[slug];
   if (fallback) {
     return {
@@ -74,8 +73,6 @@ async function getAppData(slug: string) {
       benefits: fallback.benefits,
       faqs: fallback.faqs,
       operatingSystem: fallback.operatingSystem,
-      ratingValue: fallback.ratingValue,
-      reviewCount: fallback.reviewCount,
     };
   }
 
@@ -89,31 +86,46 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const appData = await getAppData(slug);
+  const rich = APP_RICH_CONTENT[slug];
 
-  if (!appData) {
+  if (!appData && !rich) {
     return {
-      title: 'Partner App Program',
+      title: 'Partner App Program – Livengage',
     };
   }
 
   const fallback = FALLBACK_PARTNER_APPS[slug];
   const appTitle =
+    rich?.metaTitle ||
     fallback?.metaTitle ||
-    `${appData.name || 'Live Streaming'} Agency & Host Guide – Livengage`;
+    `${appData?.name || 'Live Streaming'} Agency & Host Guide – Livengage`;
 
   const appDesc =
+    rich?.metaDescription ||
     fallback?.metaDescription ||
-    appData.hero?.description ||
-    'Join our verified live streaming agency program. Enjoy flexible hours, instant weekly payouts, and round-the-clock host support.';
+    appData?.hero?.description ||
+    'Join our verified live streaming agency program. Free registration, weekly payouts, and round-the-clock host support.';
 
-  const canonicalUrl = `https://www.livengage.com/${slug.includes('agency') ? slug : `${slug}-agency`}`;
+  const canonicalSlug = slug.includes('agency') ? slug : `${slug}-agency`;
+  const canonicalUrl = `https://www.livengage.com/${canonicalSlug}`;
+  const ogImage = rich?.ogImage || '/og-image.png';
   const isNoIndex = slug === 'poppo-live-agency';
+
+  const languages = rich?.hiAlternate
+    ? {
+        'en-IN': canonicalUrl,
+        'hi-IN': rich.hiAlternate,
+        en: canonicalUrl,
+        'x-default': canonicalUrl,
+      }
+    : undefined;
 
   return {
     title: appTitle,
     description: appDesc,
     alternates: {
       canonical: canonicalUrl,
+      ...(languages ? { languages } : {}),
     },
     ...(isNoIndex
       ? {
@@ -130,7 +142,7 @@ export async function generateMetadata({
       siteName: 'Livengage',
       images: [
         {
-          url: '/og-image.png',
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: appTitle,
@@ -143,7 +155,7 @@ export async function generateMetadata({
       card: 'summary_large_image',
       title: appTitle,
       description: appDesc,
-      images: ['/og-image.png'],
+      images: [ogImage],
     },
   };
 }
@@ -154,59 +166,96 @@ export default async function PartnerAppPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolvedParams = await params;
-  const appData = await getAppData(resolvedParams.slug);
+  const { slug } = resolvedParams;
+  const appData = await getAppData(slug);
+  const rich = APP_RICH_CONTENT[slug];
 
-  if (!appData) {
-    console.error('PartnerAppPage: No data found for slug', resolvedParams.slug);
+  if (!appData && !rich) {
     notFound();
   }
 
-  const fallback = FALLBACK_PARTNER_APPS[resolvedParams.slug];
-  const appName = fallback?.appName || appData.hero?.titleHighlight || 'Live Streaming Partner App';
-  const canonicalUrl = `https://www.livengage.com/${resolvedParams.slug}`;
+  const fallback = FALLBACK_PARTNER_APPS[slug];
+  const appName = rich?.displayName || fallback?.appName || appData?.hero?.titleHighlight || 'Live Streaming Partner App';
+  const canonicalUrl = `https://www.livengage.com/${slug}`;
 
   const breadcrumbs = [
     { name: 'Home', url: '/' },
-    { name: 'Services', url: '/services' },
+    { name: 'Earning Apps', url: '/earning-apps' },
     { name: appName, url: canonicalUrl },
   ];
 
-  let alternateName: string | undefined = undefined;
-  if (resolvedParams.slug.includes('vone')) alternateName = 'Poppo Live';
-  if (resolvedParams.slug.includes('chill') || resolvedParams.slug.includes('chamet')) alternateName = 'Chamet';
+  let alternateName: string | undefined = rich?.alternateName;
+  if (!alternateName && slug.includes('vone')) alternateName = 'Poppo Live';
+  if (!alternateName && (slug.includes('chill') || slug.includes('chamet'))) alternateName = 'Chamet';
+
+  const activeFaqs = rich?.faqs || appData?.faqs?.faqs || [];
+
+  // Ensure hero uses verified non-exaggerated stats and "Join via Livengage" CTA
+  const heroData = appData?.hero
+    ? {
+        ...appData.hero,
+        primaryCtaLabel: 'Join via Livengage',
+        primaryCtaUrl: '/become-a-host',
+        statsValue: appData.hero.statsValue === '$40M+' ? 'Weekly' : appData.hero.statsValue,
+        statsLabel:
+          appData.hero.statsValue === '$40M+'
+            ? 'Verified UPI & Bank Payouts'
+            : appData.hero.statsLabel,
+      }
+    : null;
 
   return (
-    <main className="overflow-x-hidden bg-background dark:bg-[#0B0114] min-h-screen">
+    <div className="overflow-x-hidden bg-background dark:bg-[#0B0114] min-h-screen">
       <BreadcrumbJsonLd items={breadcrumbs} />
-      {resolvedParams.slug === 'poppo-live-agency' && (
-        <div className="bg-primary/10 border-b border-primary/20 py-3.5 px-6 text-center text-sm font-medium text-on-surface dark:text-white">
+      {slug === 'poppo-live-agency' && (
+        <div className="mt-24 bg-primary/10 border-b border-primary/20 py-3.5 px-6 text-center text-sm font-medium text-on-surface dark:text-white">
           Notice for Indian Creators: The official compliant platform for Poppo Live in India is{' '}
-          <Link href="/vone-app-agency" className="text-primary font-bold underline ml-1 hover:text-primary-focus">
+          <Link href="/vone-app-agency" className="text-primary font-bold underline ml-1">
             Vone App (Poppo Live India)
           </Link>
-          . Please register via Vone App for direct UPI & INR settlements.
+          . Please register via Vone App for direct UPI &amp; INR settlements.
         </div>
       )}
       <SoftwareApplicationJsonLd
         name={appName}
         alternateName={alternateName}
-        description={appData.hero?.description || `${appName} live streaming application`}
+        description={rich?.metaDescription || appData?.hero?.description || `${appName} live streaming application`}
         url={canonicalUrl}
         operatingSystem={fallback?.operatingSystem || 'Android, iOS'}
       />
-      {appData.faqs?.faqs && <FaqJsonLd faqs={appData.faqs.faqs} />}
+      {rich?.steps && (
+        <HowToJsonLd
+          name={rich.stepsHeading}
+          description={rich.metaDescription}
+          steps={rich.steps}
+        />
+      )}
+      {rich?.video && (
+        <VideoObjectJsonLd
+          name={rich.video.title}
+          description={rich.video.description}
+          thumbnailUrl={rich.video.posterUrl}
+          contentUrl={rich.video.contentUrl}
+        />
+      )}
+      {activeFaqs.length > 0 && <FaqJsonLd faqs={activeFaqs} />}
 
-      {appData.hero && <PartnerAppHero data={appData.hero} />}
-      {appData.benefits && <PartnerAppBenefits data={appData.benefits} />}
-      {appData.videoPreview && <PartnerAppVideo data={appData.videoPreview} />}
-      {appData.professionalTools && <PartnerAppTools data={appData.professionalTools} />}
-      {appData.monetizationTiers && <PartnerAppTiers data={appData.monetizationTiers} />}
-      {appData.testimonials && <PartnerAppTestimonials data={appData.testimonials} />}
-      {appData.onboardingSteps && <PartnerAppSteps data={appData.onboardingSteps} />}
-      {appData.faqs && <PartnerAppFaq data={appData.faqs} />}
-      {appData.supportHub && <PartnerAppSupport data={appData.supportHub} />}
-      {appData.technicalRequirements && <PartnerAppTechReqs data={appData.technicalRequirements} />}
-      <PartnerApps data={{ heading: "Featured Partner Apps", apps: EXACT_FEATURED_PARTNER_APPS }} />
-    </main>
+      {heroData && <PartnerAppHero data={heroData} />}
+      {rich ? (
+        <AppPageRichSections content={rich} />
+      ) : (
+        <>
+          {appData?.benefits && <PartnerAppBenefits data={appData.benefits} />}
+          {appData?.videoPreview && <PartnerAppVideo data={appData.videoPreview} />}
+          {appData?.professionalTools && <PartnerAppTools data={appData.professionalTools} />}
+          {appData?.monetizationTiers && <PartnerAppTiers data={appData.monetizationTiers} />}
+          {appData?.testimonials && <PartnerAppTestimonials data={appData.testimonials} />}
+          {appData?.onboardingSteps && <PartnerAppSteps data={appData.onboardingSteps} />}
+          {appData?.supportHub && <PartnerAppSupport data={appData.supportHub} />}
+          {appData?.technicalRequirements && <PartnerAppTechReqs data={appData.technicalRequirements} />}
+        </>
+      )}
+      <PartnerApps data={{ heading: 'Featured Partner Apps', apps: EXACT_FEATURED_PARTNER_APPS }} />
+    </div>
   );
 }

@@ -57,11 +57,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const canonicalUrl = `https://www.livengage.com/blog/${blog.slug || slug}`;
   const imageUrl = getMediaUrl(blog.coverImage?.url) || blog.coverImage?.url || 'https://www.livengage.com/og-image.png';
 
+  const hiPairMap: Record<string, string> = {
+    'what-is-chill-chat-chamet-app': 'https://www.livengage.com/hi/blog/chill-chat-kya-hai',
+    'vone-app-poppo-live-real-or-fake': 'https://www.livengage.com/hi/blog/vone-app-kya-hai',
+  };
+  const hiAlt = hiPairMap[blog.slug || slug];
+
   return {
-    title: `${blog.title} | Livengage Guides`,
+    title: `${blog.title} | Livengage`,
     description: blog.excerpt,
     alternates: {
       canonical: canonicalUrl,
+      ...(hiAlt
+        ? {
+            languages: {
+              'en-IN': canonicalUrl,
+              'hi-IN': hiAlt,
+              en: canonicalUrl,
+              'x-default': canonicalUrl,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title: blog.title,
