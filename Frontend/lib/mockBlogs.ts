@@ -108,7 +108,7 @@ const baseMockBlogs: any[] = [
   {
     id: 6,
     documentId: 'dummy-6',
-    title: 'Case Study: From Zero to Top 1% in 6 Months',
+    title: 'Case Study: Building a Consistent Live Streaming Career in 6 Months',
     slug: 'case-study-zero-to-top-1-percent',
     excerpt: 'An in-depth look at how one of our agency partners leveraged LIVENGAGE\'s proprietary toolkit to scale a brand new talent roster into global leaders in record time.',
     content: [

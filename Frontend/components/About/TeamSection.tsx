@@ -1,4 +1,5 @@
 import React from 'react';
+import { getMediaUrl } from '@/lib/strapi/client';
 
 interface TeamSectionProps {
   data?: {
@@ -9,20 +10,50 @@ interface TeamSectionProps {
       name?: string;
       role?: string;
       description?: string;
+      bio?: string;
+      image?: any;
       linkedinUrl?: string;
     }>;
-  }
+  };
 }
 
 // Helper function to extract initials from a name
 const getInitials = (name?: string) => {
-  if (!name) return 'UI';
+  if (!name) return 'LE';
   const parts = name.trim().split(' ');
   if (parts.length >= 2) {
     return (parts[0][0] + parts[1][0]).toUpperCase();
   }
   return name.substring(0, 2).toUpperCase();
 };
+
+// Role-specific fallback bios so no two leadership cards share an identical one-liner
+function getIndividualBio(member: { name?: string; role?: string; description?: string; bio?: string }, index: number): string {
+  const custom = (member.bio || member.description || '').trim();
+  if (custom && !custom.includes('Passionate about creating amazing live streaming experiences')) {
+    return custom;
+  }
+  const roleLower = (member.role || '').toLowerCase();
+  if (roleLower.includes('ceo') || roleLower.includes('founder')) {
+    return 'Leads Livengage’s creator-first vision, long-term agency governance, and international expansion across India, Southeast Asia, and the Middle East.';
+  }
+  if (roleLower.includes('tech') || roleLower.includes('talent')) {
+    return 'Oversees creator onboarding systems, host verification workflows, and performance analytics tools supporting 6,500+ active broadcasters.';
+  }
+  if (roleLower.includes('operations') || roleLower.includes('partnership')) {
+    return 'Directs day-to-day agency operations, 24/7 host support desks, and platform coordination across Chill Chat, Vone App, Niki Live, and Bigo Live.';
+  }
+  if (roleLower.includes('strategy') || roleLower.includes('coo') || roleLower.includes('operating')) {
+    return 'Designs host retention playbooks, sub-agency commission structures, and regional payout compliance for UPI, Indian bank transfers, and global wallets.';
+  }
+  const roleDefaults = [
+    'Leads Livengage’s strategic direction and creator welfare standards across global live streaming markets.',
+    'Manages host scouting, onboarding mentorship, and multi-platform creator development programs.',
+    'Coordinates partner platform operations, KYC verification assistance, and weekly settlement guidance.',
+    'Supports sub-agency leaders with training playbooks, compliance reviews, and growth analytics.',
+  ];
+  return roleDefaults[index % roleDefaults.length];
+}
 
 export function TeamSection({ data }: TeamSectionProps) {
   if (!data) return null;
@@ -63,36 +94,59 @@ export function TeamSection({ data }: TeamSectionProps) {
         
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 relative z-10">
           {members.map((member, i) => {
+            const rawImageUrl = member.image?.url || member.image?.data?.attributes?.url;
+            const photoUrl = rawImageUrl ? (getMediaUrl(rawImageUrl) as string) : null;
+            const individualBio = getIndividualBio(member, i);
+
             return (
               <div key={member.id || i} className="group [perspective:1000px]">
                 {/* Inner container: Stacked on mobile, 3D flip on desktop */}
-                <div className="relative w-full flex flex-col md:block md:h-[400px] transition-transform duration-700 [transform-style:preserve-3d] md:group-hover:[transform:rotateY(180deg)]">
+                <div className="relative w-full flex flex-col md:block md:h-[420px] transition-transform duration-700 [transform-style:preserve-3d] md:group-hover:[transform:rotateY(180deg)]">
                   
                   {/* FRONT FACE */}
-                  <div className="glass-card p-10 bg-white/60 dark:bg-white/5 border border-outline-variant/20 dark:border-white/10 rounded-3xl md:absolute md:inset-0 md:[backface-visibility:hidden] flex flex-col items-center justify-center text-center shadow-lg">
-                    {/* Initials Avatar */}
-                    <div className="w-24 h-24 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center mb-6 text-primary dark:text-primary-container font-display-md text-3xl font-black shadow-inner ring-4 ring-white dark:ring-white/5 group-hover:scale-110 transition-transform duration-500">
-                      {getInitials(member.name)}
-                    </div>
+                  <div className="glass-card p-8 bg-white/60 dark:bg-white/5 border border-outline-variant/20 dark:border-white/10 rounded-3xl md:absolute md:inset-0 md:[backface-visibility:hidden] flex flex-col items-center justify-center text-center shadow-lg">
+                    {/* Team Member Photo (falls back to initials only if no image exists) */}
+                    {photoUrl ? (
+                      <div className="w-28 h-28 rounded-full overflow-hidden mb-5 shadow-md ring-4 ring-white dark:ring-white/10 group-hover:scale-105 transition-transform duration-500">
+                        <img
+                          src={photoUrl}
+                          alt={`${member.name || 'Livengage Leader'} — ${member.role || 'Leadership Team'} at Livengage`}
+                          width={112}
+                          height={112}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <div className="w-24 h-24 rounded-full bg-primary/10 dark:bg-primary/20 flex items-center justify-center mb-6 text-primary dark:text-primary-container font-display-md text-3xl font-black shadow-inner ring-4 ring-white dark:ring-white/5 group-hover:scale-110 transition-transform duration-500">
+                        {getInitials(member.name)}
+                      </div>
+                    )}
                     
                     {member.name && (
-                      <h3 className="font-display-sm text-2xl font-bold text-on-surface dark:text-white mb-2">{member.name}</h3>
+                      <h3 className="font-display-sm text-2xl font-bold text-on-surface dark:text-white mb-1">{member.name}</h3>
                     )}
                     {member.role && (
-                      <p className="font-label-md text-sm font-bold text-primary dark:text-[#FF5E89] uppercase tracking-widest mt-2">{member.role}</p>
+                      <p className="font-label-md text-xs font-bold text-primary dark:text-[#FF5E89] uppercase tracking-widest mt-1 mb-3">{member.role}</p>
                     )}
+                    <p className="text-xs text-on-surface-variant line-clamp-3 leading-relaxed">
+                      {individualBio}
+                    </p>
                   </div>
 
                   {/* BACK FACE */}
                   <div className="mt-4 md:mt-0 glass-card p-8 bg-primary/5 dark:bg-white/5 border border-primary/20 dark:border-white/10 rounded-3xl md:absolute md:inset-0 md:[backface-visibility:hidden] md:[transform:rotateY(180deg)] flex flex-col items-center justify-center text-center shadow-lg">
-                    <h4 className="font-display-sm text-lg font-bold text-on-surface dark:text-white mb-4 hidden md:block">{member.name}</h4>
-                    <p className="font-body-md text-sm text-on-surface-variant dark:text-white/80 line-clamp-6">
-                      {member.description || "Passionate about creating amazing live streaming experiences and empowering creators globally."}
+                    <p className="font-display-sm text-lg font-bold text-on-surface dark:text-white mb-1 hidden md:block">{member.name}</p>
+                    {member.role && (
+                      <p className="text-xs font-bold uppercase tracking-wider text-primary mb-4 hidden md:block">{member.role}</p>
+                    )}
+                    <p className="font-body-md text-sm text-on-surface-variant dark:text-white/80 leading-relaxed">
+                      {individualBio}
                     </p>
                     {member.linkedinUrl && (
                       <a href={member.linkedinUrl} target="_blank" rel="noopener noreferrer" className="mt-6 font-label-sm text-sm font-semibold text-primary hover:text-primary-dark transition-colors flex items-center gap-1 bg-primary/10 px-4 py-2 rounded-full">
                         LinkedIn Profile
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                         </svg>
                       </a>

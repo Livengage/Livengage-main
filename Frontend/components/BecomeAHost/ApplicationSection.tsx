@@ -56,7 +56,7 @@ export function ApplicationSection({ data }: ApplicationSectionProps) {
                       </div>
                     </div>
                     
-                    {step.title && <h4 className="font-bold text-xl mb-2 text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-[#A78BFA] transition-colors">{step.title}</h4>}
+                    {step.title && <h3 className="font-bold text-xl mb-2 text-on-surface dark:text-white group-hover:text-primary dark:group-hover:text-[#A78BFA] transition-colors">{step.title}</h3>}
                     {step.description && (
                       <p className="text-on-surface-variant dark:text-[#94A3B8] text-base leading-relaxed">
                         {step.description}

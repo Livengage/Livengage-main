@@ -29,6 +29,7 @@ export function ServicesGrid({ data }: ServicesGridProps) {
 
   return (
     <section className="py-[80px] max-w-[1280px] mx-auto px-[32px] relative z-20" aria-labelledby="services-grid-heading">
+      <h2 id="services-grid-heading" className="sr-only">Core Agency Services</h2>
       {/* Dark mode full bleed background */}
       <div className="absolute inset-0 bg-[#150222]/50 -mx-[50vw] -z-10 py-24 hidden dark:block"></div>
 

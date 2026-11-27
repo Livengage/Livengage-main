@@ -66,7 +66,15 @@ export function AppCard({
             aria-label={`${title} app preview video`}
             className="w-full h-full object-cover opacity-90"
             src={videoUrl}
-          />
+          >
+            <track
+              kind="captions"
+              src={`/captions/${targetUrl.replace(/^\//, '')}.vtt`}
+              srcLang="en"
+              label="English captions"
+              default
+            />
+          </video>
           <div className="absolute inset-0 bg-black/40" />
         </div>
       )}

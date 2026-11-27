@@ -20,6 +20,21 @@ function resolveAppUrl(slug: string): string {
   return `/${slug}-agency`;
 }
 
+function resolveCaptionUrl(directUrl: string): string {
+  const clean = directUrl.replace(/^\//, '');
+  if (clean === 'chill-chat-agency' || clean === 'niki-live-agency' || clean === 'vone-app-agency' || clean === 'chamet-agency' || clean === 'bigo-live-agency') {
+    return `/captions/${clean}.vtt`;
+  }
+  return '/captions/vone-app-agency.vtt';
+}
+
+function normalizeCtaLabel(label?: string): string {
+  if (!label || label.toLowerCase().includes('download')) {
+    return 'Join via Livengage';
+  }
+  return label;
+}
+
 export function PartnerApps({ data }: Props) {
   const [expandedIdx, setExpandedIdx] = useState<number | null>(null);
   
@@ -46,14 +61,25 @@ export function PartnerApps({ data }: Props) {
             const hero = app.hero || {};
             const videoPreview = app.videoPreview || {};
             const bgUrl = hero.heroImage?.url;
+            const resolvedBgUrl = bgUrl ? (getMediaUrl(bgUrl) as string) : undefined;
             const videoUrl = videoPreview.video?.url;
             const isExpanded = expandedIdx === idx;
             const directUrl = resolveAppUrl(app.slug);
+            const captionUrl = resolveCaptionUrl(directUrl);
+            const ctaLabel = normalizeCtaLabel(hero.primaryCtaLabel);
             
             return (
               <div 
                 key={idx} 
                 onClick={() => setExpandedIdx(isExpanded ? null : idx)}
+                onMouseEnter={(e) => {
+                  const vid = e.currentTarget.querySelector('video');
+                  if (vid) vid.play().catch(() => {});
+                }}
+                onMouseLeave={(e) => {
+                  const vid = e.currentTarget.querySelector('video');
+                  if (vid) vid.pause();
+                }}
                 className={`app-wheel-card relative flex-1 min-w-[200px] rounded-2xl overflow-hidden p-6 lg:p-8 group cursor-pointer block shadow-lg transition-all duration-500 ease-in-out
                   ${appsData.apps.length > 4 ? 'lg:flex-none lg:w-[280px] lg:snap-center' : ''}
                   ${isExpanded ? 'h-[350px]' : 'h-[120px]'} lg:h-full
@@ -61,26 +87,36 @@ export function PartnerApps({ data }: Props) {
               >
                 
                 {/* Background Image (Default) */}
-                {bgUrl && (
+                {resolvedBgUrl && (
                   <div 
                     className="absolute inset-0 bg-cover bg-center transition-transform duration-700 lg:group-hover:scale-105"
-                    style={{ backgroundImage: `url('${getMediaUrl(bgUrl)}')` }}
+                    style={{ backgroundImage: `url('${resolvedBgUrl}')` }}
                   ></div>
                 )}
 
-                {/* Hover Video */}
+                {/* Hover Video with poster image, caption track, and lazy preload="none" */}
                 {videoUrl && (
                   <video 
                     src={getMediaUrl(videoUrl) as string}
-                    autoPlay 
+                    poster={resolvedBgUrl}
+                    preload="none"
                     loop 
                     muted 
                     playsInline
+                    aria-label={`${app.title} live streaming app preview video`}
                     className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 opacity-0
                       ${isExpanded ? 'max-lg:opacity-100' : ''} 
                       lg:group-hover:opacity-100
                     `}
-                  />
+                  >
+                    <track
+                      kind="captions"
+                      src={captionUrl}
+                      srcLang="en"
+                      label="English captions"
+                      default
+                    />
+                  </video>
                 )}
 
                 {/* Gradient Overlay for Text Readability */}
@@ -91,16 +127,16 @@ export function PartnerApps({ data }: Props) {
                   {/* Top / Header section */}
                   <div className={`flex w-full lg:flex-col lg:items-start items-center gap-4 lg:gap-0 transition-transform duration-500 ${isExpanded ? 'max-lg:-translate-y-2' : ''}`}>
                     <div className="w-12 h-12 lg:w-16 lg:h-16 shrink-0 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center lg:mb-8 border border-white/30 lg:group-hover:bg-white lg:group-hover:text-primary transition-colors">
-                      <Star className="w-6 h-6 lg:w-8 lg:h-8 text-white lg:group-hover:text-primary transition-colors fill-white/20" />
+                      <Star className="w-6 h-6 lg:w-8 lg:h-8 text-white lg:group-hover:text-primary transition-colors fill-white/20" aria-hidden="true" />
                     </div>
-                    <h4 className="font-headline-lg text-xl lg:text-2xl font-black uppercase tracking-tighter text-white drop-shadow-md lg:mb-4">{app.title}</h4>
+                    <h3 className="font-headline-lg text-xl lg:text-2xl font-black uppercase tracking-tighter text-white drop-shadow-md lg:mb-4">{app.title}</h3>
                     
                     {/* Accordion +/- Indicator (Mobile Only) */}
                     <div className="ml-auto lg:hidden w-8 h-8 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/30 shrink-0 transition-transform duration-300">
                       {isExpanded ? (
-                        <Minus className="w-4 h-4 text-white" />
+                        <Minus className="w-4 h-4 text-white" aria-hidden="true" />
                       ) : (
-                        <Plus className="w-4 h-4 text-white" />
+                        <Plus className="w-4 h-4 text-white" aria-hidden="true" />
                       )}
                     </div>
                   </div>
@@ -118,7 +154,7 @@ export function PartnerApps({ data }: Props) {
                       onClick={(e) => e.stopPropagation()} // Prevent toggling accordion when clicking CTA
                       className="cursor-pointer w-full py-3 lg:py-4 rounded-full bg-white text-primary font-bold hover:bg-primary-container hover:text-on-primary-container shadow-lg text-center"
                     >
-                      {hero.primaryCtaLabel || 'Explore Agency'}
+                      {ctaLabel}
                     </Link>
                   </div>
 

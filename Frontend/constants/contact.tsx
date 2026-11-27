@@ -72,5 +72,5 @@ export const GLOBAL_MAP_DATA: MapData = {
     'https://lh3.googleusercontent.com/aida-public/AB6AXuD156XgUFV-B3wX7rgzSsEXQLUqU33mdVSfMNlry9lpnCGyKMLnBwF-xe9R7KU1-Jwvg5MeevSOwjYyA4_0_XLeSNuVD1ANAHZK4ycsSPje5u__ymk3sVWt5hR8QlaMlmnp3fPMizwfnmWZPmT2NZB4xcTJGxgt6RqxQqRGlYrSbPMCZpCo80UHcPQhbHxnBZunGovv9iMATwN33Yv6_eUfdBtf1JHfmF7iKGHn0HhGcp1NBrdzC4X7Ur_tebB4bYOKNhaQofV8wQ',
   statusLabel: 'Live Network',
   statusValue: '24/7',
-  statusSubtext: 'Active Creator & Agent Support Across 20+ Countries',
+  statusSubtext: 'Active Creator & Agent Support Across 50+ Countries',
 };

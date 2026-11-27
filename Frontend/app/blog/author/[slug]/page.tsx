@@ -19,6 +19,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://www.livengage.com/blog/author/${slug}`,
     },
+    openGraph: {
+      title: `${authorName} – Senior Talent Strategist | Livengage`,
+      description: `Read creator guides and live streaming monetization strategies by ${authorName}, Senior Talent Strategist at Livengage.`,
+      url: `https://www.livengage.com/blog/author/${slug}`,
+      siteName: 'Livengage',
+      images: [
+        {
+          url: '/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: `${authorName} – Senior Talent Strategist at Livengage`,
+        },
+      ],
+      locale: 'en_IN',
+      type: 'profile',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${authorName} – Senior Talent Strategist | Livengage`,
+      description: `Read creator guides and live streaming monetization strategies by ${authorName}, Senior Talent Strategist at Livengage.`,
+      images: ['/og-image.png'],
+    },
   };
 }
 

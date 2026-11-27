@@ -64,8 +64,8 @@ export function PartnerAppHero({ data }: { data: any }) {
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
               {showPrimaryBtn && (
                 <Link href={primaryCtaUrl} className="btn-gradient px-8 py-4 rounded-full text-white font-bold text-lg flex items-center justify-center gap-2 hover:scale-105 transition-all shadow-[0_4px_15px_rgba(124,58,237,0.3)] dark:shadow-[0_0_20px_rgba(124,58,237,0.3)]">
-                  <Icon name="download" className="" aria-hidden="true" />
                   {primaryCtaLabel}
+                  <Icon name="arrow_forward" className="" aria-hidden="true" />
                 </Link>
               )}
               {showSecondaryBtn && (

@@ -13,8 +13,8 @@ export function Hero({ data }: Props) {
   const heroH1 = 'Earn as a Live Streaming Host or Agency Partner';
   const heroDescription =
     data?.description && data.description.toLowerCase().includes('live streaming agency')
-      ? data.description
-      : 'Livengage is an official live streaming agency connecting creators and partner agents with leading platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live. Free to join with dedicated India support.';
+      ? data.description.replace(/\bofficial live streaming agency\b/gi, 'dedicated live streaming agency')
+      : 'Livengage is a dedicated live streaming agency connecting creators and partner agents with leading platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live, and Bigo Live. Free to join with dedicated India support.';
 
   const creatorCount = SITE_STATS.creators; // '6,500+'
 

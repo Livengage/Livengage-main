@@ -34,9 +34,9 @@ export function StrategicAnalytics({
                     <Icon name={feature.icon} className="w-5 h-5" />
                   </div>
                   <div>
-                    <h4 className="font-headline-lg text-body-lg font-bold text-on-surface dark:text-white transition-colors">
+                    <h3 className="font-headline-lg text-body-lg font-bold text-on-surface dark:text-white transition-colors">
                       {feature.title}
-                    </h4>
+                    </h3>
                     <p className="text-on-surface-variant dark:text-white/70 transition-colors">{feature.description}</p>
                   </div>
                 </div>
@@ -53,7 +53,7 @@ export function StrategicAnalytics({
                 <div className="text-[10px] text-primary font-bold uppercase tracking-widest">
                   Active Creators
                 </div>
-                <div className="text-xl font-mono font-bold text-on-surface dark:text-white">10,000+</div>
+                <div className="text-xl font-mono font-bold text-on-surface dark:text-white">6,500+</div>
               </div>
               
               <div className="absolute bottom-4 right-4 p-3 bg-secondary/10 rounded-lg border border-secondary/20 backdrop-blur-md">

@@ -21,7 +21,7 @@ export function TrustComplianceSection() {
     },
     {
       icon: Headphones,
-      title: '24/7 Dedicated Agency Support',
+      title: 'Dedicated Round-the-Clock Support',
       description:
         'Continuous talent coaching, stream optimization, lighting/audio guides, and priority dispute mediation from experienced managers.',
       tag: '24/7 Mentorship',
@@ -54,7 +54,7 @@ export function TrustComplianceSection() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary dark:text-[#FF5E89] text-xs font-bold uppercase tracking-widest mb-4">
-            Official Agency Network & Trust
+            Verified Agency Network &amp; Trust
           </span>
           <h2 className="font-display-md text-3xl md:text-5xl font-black text-on-surface dark:text-white tracking-tight mb-6">
             Enterprise Management. <br />
@@ -63,7 +63,7 @@ export function TrustComplianceSection() {
             </span>
           </h2>
           <p className="text-on-surface-variant dark:text-[#94A3B8] text-lg leading-relaxed">
-            Livengage connects over {SITE_STATS.creators} creators and partner sub-agencies with verified global broadcasting apps, backed by official contracts and 24/7 dedicated support.
+            Livengage connects over {SITE_STATS.creators} creators and partner sub-agencies with leading global broadcasting apps, backed by direct agency agreements and 24/7 dedicated support.
           </p>
         </div>
 

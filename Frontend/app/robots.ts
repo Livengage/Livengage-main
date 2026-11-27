@@ -1,8 +1,14 @@
 import { MetadataRoute } from 'next';
+import { headers } from 'next/headers';
 
-export default function robots(): MetadataRoute.Robots {
+export const dynamic = 'force-dynamic';
+
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const hdrs = await headers();
+  const host = (hdrs.get('host') || '').toLowerCase().split(':')[0];
   const isStaging =
-    Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production';
+    host.endsWith('.vercel.app') ||
+    (Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production');
 
   if (isStaging) {
     return {

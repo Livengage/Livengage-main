@@ -222,6 +222,13 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
                 aria-label={content.video.title}
               >
                 <source src={content.video.contentUrl} type="video/mp4" />
+                <track
+                  kind="captions"
+                  src={`/captions/${content.slug}.vtt`}
+                  srcLang="en"
+                  label="English captions"
+                  default
+                />
                 Your browser does not support HTML5 video playback.
               </video>
             </div>

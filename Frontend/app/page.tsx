@@ -87,7 +87,25 @@ export default async function HomePage() {
   };
 
   const rawApps = partnerAppsRes?.data || [];
-  const featuredPartnerApps = rawApps.length > 0 ? rawApps : EXACT_FEATURED_PARTNER_APPS;
+  const featuredPartnerApps = (rawApps.length > 0 ? rawApps : EXACT_FEATURED_PARTNER_APPS).map(
+    (app: any) => ({
+      id: app.id,
+      title: app.title,
+      slug: app.slug,
+      hero: {
+        description: app.hero?.description || '',
+        primaryCtaLabel:
+          app.hero?.primaryCtaLabel &&
+          !app.hero.primaryCtaLabel.toLowerCase().includes('download')
+            ? app.hero.primaryCtaLabel
+            : 'Join via Livengage',
+        heroImage: app.hero?.heroImage?.url ? { url: app.hero.heroImage.url } : undefined,
+      },
+      videoPreview: {
+        video: app.videoPreview?.video?.url ? { url: app.videoPreview.video.url } : undefined,
+      },
+    })
+  );
 
   return (
     <>

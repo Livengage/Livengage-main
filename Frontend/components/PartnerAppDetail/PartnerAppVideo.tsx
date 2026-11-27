@@ -120,10 +120,18 @@ export function PartnerAppVideo({ data }: { data: any }) {
             </button>
             <video 
               src={actualVideoUrl} 
+              poster={videoThumbnail?.url ? (getMediaUrl(videoThumbnail.url) || undefined) : undefined}
               controls 
               autoPlay 
               className="w-full h-full object-contain"
             >
+              <track
+                kind="captions"
+                src="/captions/vone-app-agency.vtt"
+                srcLang="en"
+                label="English captions"
+                default
+              />
               Your browser does not support the video tag.
             </video>
           </div>

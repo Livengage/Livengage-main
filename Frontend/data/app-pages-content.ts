@@ -661,6 +661,12 @@ export const APP_RICH_CONTENT: Record<string, AppRichContent> = {
       { title: 'How to Start Live Streaming and Earn Money in 2026', slug: '/blog/how-to-start-live-streaming-and-earn', desc: 'Essential beginner roadmap for building your first loyal live audience.' },
       { title: 'How to Build a Successful Live Streaming Agency', slug: '/blog/how-to-build-a-live-streaming-agency', desc: 'Learn how to scout, train, and retain high-performing live hosts.' },
     ],
+    video: {
+      title: 'Bigo Live Agency Host Onboarding & Streaming Showcase',
+      description: 'Overview of live broadcasting, Family ID onboarding, and host coaching supported by Livengage.',
+      contentUrl: 'https://api.livengage.com/uploads/Poppo_Live_Video_8251861183.mp4',
+      posterUrl: 'https://www.livengage.com/og/bigo-live-agency.png',
+    },
     whatsappMessage: 'Hello Livengage! I want to inquire about Bigo Live Agency host contracts or sub-agency partnership.',
   },
 };

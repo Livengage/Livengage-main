@@ -61,9 +61,9 @@ export function PartnerAppTile({ icon, title, badge, name, description, accentCo
           {displayBadge}
         </span>
       )}
-      <h4 className="font-bold text-lg text-on-surface dark:text-white group-hover:text-primary transition-colors text-center">
+      <h3 className="font-bold text-lg text-on-surface dark:text-white group-hover:text-primary transition-colors text-center">
         {displayTitle}
-      </h4>
+      </h3>
       <span className="text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
         View Agency Details →
       </span>

@@ -58,7 +58,16 @@ export default async function ServicesPage() {
   };
   const servicesListData = pageData.servicesList || pageData.ServicesList || { items: SERVICES_LIST };
   const partnerAppsData = pageData.partnerApps || pageData.PartnerApps || PARTNER_APPS_SECTION;
-  const statsData = pageData.stats || pageData.Stats || { stats: SERVICES_STATS };
+  const rawStatsObj = pageData.stats || pageData.Stats || { stats: SERVICES_STATS };
+  const rawStatsArr = rawStatsObj.Stats || rawStatsObj.stats || SERVICES_STATS;
+  const sanitizedStats = rawStatsArr.map((s: any) => {
+    const labelLower = (s.label || '').toLowerCase();
+    if (labelLower.includes('platform')) return { ...s, value: '5+', label: 'Core Partner Platforms' };
+    if (labelLower.includes('creator') || labelLower.includes('host')) return { ...s, value: '6,500+', label: 'Active Creators' };
+    if (labelLower.includes('countr')) return { ...s, value: '50+', label: 'Countries' };
+    return s;
+  });
+  const statsData = { ...rawStatsObj, Stats: sanitizedStats, stats: sanitizedStats };
   const ctaData = {
     ...((pageData.cta || pageData.CTA) || SERVICES_CTA),
     primaryCtaLabel: 'Start My Journey Now',

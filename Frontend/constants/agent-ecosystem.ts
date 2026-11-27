@@ -6,7 +6,7 @@ import {
 } from '@/types/agent-ecosystem';
 
 export const ECOSYSTEM_HERO_DATA: EcosystemHeroContent = {
-  badge: 'Official Agency Partner',
+  badge: 'Verified Agency Network',
   title: 'Build a Live Streaming Sub-Agency with Livengage',
   description:
     'Build a sub-agency with Livengage: recruit hosts, use our agency dashboard, get fast payouts and 24/7 partner support. Zero startup fees.',
@@ -45,10 +45,10 @@ export const PARTNERSHIP_TIERS: PartnershipTier[] = [
   {
     id: 'tier-3',
     number: '03',
-    title: 'Official Partner Support',
+    title: 'Dedicated Partner Support',
     subtitle: 'Dedicated Training',
     features: [
-      'Direct access to official app events and VIP host promotions.',
+      'Direct access to platform events and creator promotions.',
       'Extensive training on recruitment and host retention strategies.',
       '24/7 priority operational support from Livengage headquarters.',
     ],

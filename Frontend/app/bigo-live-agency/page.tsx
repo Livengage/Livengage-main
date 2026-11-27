@@ -6,6 +6,7 @@ import {
   BreadcrumbJsonLd,
   SoftwareApplicationJsonLd,
   HowToJsonLd,
+  VideoObjectJsonLd,
 } from '@/components/JsonLd';
 import { APP_RICH_CONTENT } from '@/data/app-pages-content';
 import { AppPageRichSections } from '@/components/PartnerAppDetail/AppPageRichSections';
@@ -58,6 +59,14 @@ export default function BigoLiveAgencyPage() {
         description={content.metaDescription}
         steps={content.steps}
       />
+      {content.video && (
+        <VideoObjectJsonLd
+          name={content.video.title}
+          description={content.video.description}
+          thumbnailUrl={content.video.posterUrl}
+          contentUrl={content.video.contentUrl}
+        />
+      )}
       <FaqJsonLd faqs={content.faqs} />
 
       {/* Hero Section */}

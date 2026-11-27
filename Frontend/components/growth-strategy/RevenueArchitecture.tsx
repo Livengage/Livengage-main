@@ -33,9 +33,9 @@ export function RevenueArchitecture({
                   {/* Circle Node */}
                   <div className="absolute -left-6 top-0 w-5 h-5 rounded-full bg-gradient-to-br from-primary to-tertiary border-4 border-white"></div>
                   {/* Connecting line pseudo-element would go here if needed via Tailwind arbitrary variants, but HTML handled it via CSS. Let's use a simpler approach if needed, or rely on the left border */}
-                  <h4 className="font-headline-lg text-headline-lg text-primary dark:text-white mb-2 font-bold transition-colors">
+                  <h3 className="font-headline-lg text-headline-lg text-primary dark:text-white mb-2 font-bold transition-colors">
                     {step.title}
-                  </h4>
+                  </h3>
                   <p className="text-on-surface-variant dark:text-white/70 max-w-sm transition-colors">
                     {step.description}
                   </p>

@@ -32,7 +32,7 @@ export function PartnerAppTestimonials({ data }: { data: any }) {
               <div className="relative shrink-0 w-24 h-24">
                 <div className="absolute inset-0 bg-gradient-to-tr from-primary to-secondary rounded-full blur-[10px] opacity-50 group-hover:opacity-100 transition-opacity duration-500"></div>
                 <img 
-                  alt="Testimonial author" 
+                  alt={`${testimonial.author || 'Livengage Creator'} — ${testimonial.role || 'Live Streaming Host'} testimonial portrait`}
                   className="relative w-full h-full rounded-full object-cover border-2 border-white/20 z-10" 
                   src={getMediaUrl(testimonial.avatar.url) || ''}
                 />

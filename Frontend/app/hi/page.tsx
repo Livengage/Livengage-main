@@ -53,7 +53,7 @@ export default function HindiHomePage() {
       {/* Hero */}
       <section className="px-6 md:px-12 max-w-7xl mx-auto py-16 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold uppercase tracking-widest mb-6">
-          आधिकारिक लाइव स्ट्रीमिंग एजेंसी
+          वेरिफाइड लाइव स्ट्रीमिंग एजेंसी
         </div>
         <h1 className="font-display-lg text-4xl md:text-6xl font-black text-on-surface dark:text-white mb-6 leading-tight max-w-4xl mx-auto">
           लाइव स्ट्रीमिंग होस्ट या एजेंसी पार्टनर बनकर{' '}
@@ -109,7 +109,7 @@ export default function HindiHomePage() {
             हमारे प्रमुख पार्टनर ऐप्स
           </h2>
           <p className="text-on-surface-variant text-base">
-            आधिकारिक कॉन्ट्रैक्ट और पूरी सुरक्षा के साथ टॉप ऐप्स पर लाइव आएं।
+            पारदर्शी एजेंसी गाइडेंस और पूरी सुरक्षा के साथ टॉप ऐप्स पर लाइव आएं।
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">

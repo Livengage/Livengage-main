@@ -32,7 +32,7 @@ export function PartnerAppFaq({ data }: { data: any }) {
               <HelpCircle className="w-6 h-6 text-primary mt-1 shrink-0 drop-shadow-md" aria-hidden="true" />
               <div>
                 {faq.question && (
-                  <h4 className="font-display-sm text-xl font-bold text-on-surface dark:text-white mb-3 tracking-wide group-hover:text-primary transition-colors">{faq.question}</h4>
+                  <h3 className="font-display-sm text-xl font-bold text-on-surface dark:text-white mb-3 tracking-wide group-hover:text-primary transition-colors">{faq.question}</h3>
                 )}
                 {faq.answer && (
                   <p className="font-body-md text-on-surface-variant dark:text-[#94A3B8] leading-relaxed text-base">{faq.answer}</p>

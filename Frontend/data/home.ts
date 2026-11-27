@@ -1,17 +1,17 @@
 export const HOME_PAGE_DATA = {
   hero: {
-    badgeText: 'Official Live Streaming Agency',
+    badgeText: 'Verified Live Streaming Agency',
     headingPart1: 'Earn as a',
     headingHighlight: 'Live Streaming Host',
     headingPart3: 'or Agency Partner',
-    description: 'Livengage is an official live streaming agency connecting creators and partner agents with leading platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join with dedicated India support.',
+    description: 'Livengage is a dedicated live streaming agency connecting creators and partner agents with leading platforms including Vone App (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join with dedicated India support.',
     primaryCtaLabel: 'Become a Host',
     primaryCtaHref: '/become-a-host',
     secondaryCtaLabel: 'Become an Agent',
     secondaryCtaHref: '/become-an-agent',
     creatorCount: '6,500+',
     earningsAmount: 'Weekly',
-    heroImage: { url: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80', alternativeText: 'Streamer setup' },
+    heroImage: { url: 'https://images.unsplash.com/photo-1616469829581-73993eb86b02?ixlib=rb-4.0.3&auto=format&fit=crop&w=1400&q=80', alternativeText: 'Livengage creator live streaming studio setup' },
     avatars: [
       { url: 'https://i.pravatar.cc/150?u=10' },
       { url: 'https://i.pravatar.cc/150?u=11' },
@@ -23,7 +23,7 @@ export const HOME_PAGE_DATA = {
     stats: [
       { value: '6,500+', label: 'Active Creators Worldwide' },
       { value: '50+', label: 'Countries Represented' },
-      { value: '20+', label: 'Partner Streaming Platforms' },
+      { value: '5+', label: 'Core Partner Platforms' },
       { value: '100% Free', label: 'To Join' }
     ]
   },

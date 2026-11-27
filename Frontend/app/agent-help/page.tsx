@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, HelpCircle, ShieldCheck, DollarSign, Users, BookOpen } from 'lucide-react';
-import { FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { ArrowRight, BookOpen } from 'lucide-react';
+import { BreadcrumbJsonLd } from '@/components/JsonLd';
+import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
 
 export const metadata: Metadata = {
   title: 'Agency Partner Help Center & Support – Livengage',
@@ -16,8 +17,23 @@ export const metadata: Metadata = {
       'Dedicated support and guidance for Livengage sub-agents. Host recruitment strategies, commission payout cycles, agency dashboard setup, and policy compliance.',
     url: 'https://www.livengage.com/agent-help',
     siteName: 'Livengage',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Agency Partner Help Center & Support – Livengage',
+      },
+    ],
     locale: 'en_IN',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Agency Partner Help Center & Support – Livengage',
+    description:
+      'Dedicated support and guidance for Livengage sub-agents. Host recruitment strategies, commission payout cycles, agency dashboard setup, and policy compliance.',
+    images: ['/og-image.png'],
   },
 };
 
@@ -92,21 +108,21 @@ export default function AgentHelpPage() {
 
         {/* Dedicated Support Box */}
         <div className="glass-card p-10 rounded-3xl border border-outline-variant/30 text-center max-w-2xl mx-auto">
-          <h3 className="font-bold text-2xl text-on-surface dark:text-white mb-3">
+          <h2 className="font-bold text-2xl text-on-surface dark:text-white mb-3">
             Need Immediate Agent Assistance?
-          </h3>
+          </h2>
           <p className="text-on-surface-variant text-sm mb-6">
             Our agency operations managers are on duty 24/7 on WhatsApp to solve technical issues and assist with host onboarding.
           </p>
-          <a
-            href="https://wa.me/918796802120?text=Hi%20Livengage,%20I%20need%20assistance%20with%20my%20agency%20account"
-            target="_blank"
-            rel="noopener noreferrer"
+          <TrackedWhatsAppLink
+            app="general"
+            source="agent_help_cta"
+            message="Hi Livengage, I need assistance with my agency account"
             className="btn-gradient inline-flex items-center gap-2 px-8 py-4 rounded-full text-white font-bold text-sm shadow-lg hover:scale-105 transition-all"
           >
             <span>Chat with Agency Support</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </TrackedWhatsAppLink>
         </div>
       </section>
     </main>

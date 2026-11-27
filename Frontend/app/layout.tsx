@@ -39,68 +39,73 @@ const verificationConfig: Metadata['verification'] =
       }
     : undefined;
 
-const isStagingDeployment =
-  Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production';
+export async function generateMetadata(): Promise<Metadata> {
+  const hdrs = await headers();
+  const host = (hdrs.get('host') || '').toLowerCase().split(':')[0];
+  const isStagingHost =
+    host.endsWith('.vercel.app') ||
+    (Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production');
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://www.livengage.com'),
-  title: {
-    default: 'Livengage – Live Streaming Agency for Hosts & Agents',
-    template: '%s',
-  },
-  description:
-    'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
-  alternates: {
-    canonical: 'https://www.livengage.com',
-    languages: {
-      'en-IN': 'https://www.livengage.com',
-      'hi-IN': 'https://www.livengage.com/hi',
-      'en': 'https://www.livengage.com',
-      'x-default': 'https://www.livengage.com',
+  return {
+    metadataBase: new URL('https://www.livengage.com'),
+    title: {
+      default: 'Livengage – Live Streaming Agency for Hosts & Agents',
+      template: '%s',
     },
-  },
-  openGraph: {
-    title: 'Livengage – Live Streaming Agency for Hosts & Agents',
     description:
       'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
-    url: 'https://www.livengage.com',
-    siteName: 'Livengage',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Livengage – Live Streaming Agency for Hosts & Agents',
+    alternates: {
+      canonical: 'https://www.livengage.com',
+      languages: {
+        'en-IN': 'https://www.livengage.com',
+        'hi-IN': 'https://www.livengage.com/hi',
+        'en': 'https://www.livengage.com',
+        'x-default': 'https://www.livengage.com',
       },
-    ],
-    locale: 'en_IN',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Livengage – Live Streaming Agency for Hosts & Agents',
-    description:
-      'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
-    images: ['/og-image.png'],
-  },
-  ...(verificationConfig ? { verification: verificationConfig } : {}),
-  robots: isStagingDeployment
-    ? {
-        index: false,
-        follow: false,
-      }
-    : {
-        index: true,
-        follow: true,
-        googleBot: {
+    },
+    openGraph: {
+      title: 'Livengage – Live Streaming Agency for Hosts & Agents',
+      description:
+        'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
+      url: 'https://www.livengage.com',
+      siteName: 'Livengage',
+      images: [
+        {
+          url: '/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: 'Livengage – Live Streaming Agency for Hosts & Agents',
+        },
+      ],
+      locale: 'en_IN',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: 'Livengage – Live Streaming Agency for Hosts & Agents',
+      description:
+        'Join Livengage, the live streaming agency for hosts and agents on Vone (Poppo Live), Chill Chat (Chamet), Niki Live and Bigo Live. Free to join, India support.',
+      images: ['/og-image.png'],
+    },
+    ...(verificationConfig ? { verification: verificationConfig } : {}),
+    robots: isStagingHost
+      ? {
+          index: false,
+          follow: false,
+        }
+      : {
           index: true,
           follow: true,
-          'max-video-preview': -1,
-          'max-image-preview': 'large',
-          'max-snippet': -1,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-video-preview': -1,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+          },
         },
-      },
-};
+  };
+}
 
 export default async function RootLayout({
   children,

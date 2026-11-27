@@ -5,9 +5,35 @@ interface Props {
   data?: any;
 }
 
+function sanitizeBadge(text?: string, fallback?: string): string | undefined {
+  if (!text) return fallback;
+  if (/official\s*partner/i.test(text)) return 'Verified Agency Network';
+  if (/iso\s*certified/i.test(text)) return 'Global Creator Support';
+  return text;
+}
+
+function sanitizeClaimText(text?: string): string | undefined {
+  if (!text) return text;
+  return text
+    .replace(/No middleman\.\s*No delays\.\s*Receive your earnings through direct bank transfer, USDT, or local wallets instantly\./gi, 'Receive structured weekly settlements through direct bank transfer, UPI, or supported regional wallets.')
+    .replace(/\bNo delays\.?\s*/gi, '')
+    .replace(/\bzero delays\b/gi, 'structured schedules')
+    .replace(/\bthe top 1% of global hosts\b/gi, 'experienced creator mentors and senior hosts')
+    .replace(/\btop 1%\b/gi, 'experienced creator mentors');
+}
+
 export function WhyChooseUs({ data: propsData }: Props) {
   const data = propsData as any;
   if (!data) return null;
+
+  const badge1 = sanitizeBadge(data.badge1, 'Trusted Agency');
+  const badge2 = sanitizeBadge(data.badge2, 'Global Reach');
+  const cell2Desc = sanitizeClaimText(data.cell2?.description);
+  const cell5Desc = sanitizeClaimText(data.cell5?.description);
+  const cell5Progress =
+    data.cell5?.progressLabel && /top\s*1%/i.test(data.cell5.progressLabel)
+      ? 'Creator Growth'
+      : data.cell5?.progressLabel;
 
   return (
     <section className="py-[80px] bg-surface-container-lowest mesh-gradient dark:!bg-none dark:bg-transparent relative">
@@ -27,14 +53,14 @@ export function WhyChooseUs({ data: propsData }: Props) {
                 </p>
               )}
               <div className="flex flex-col md:flex-row gap-4 w-full">
-                {data.badge1 && (
+                {badge1 && (
                   <div className="w-full md:w-auto text-center px-6 py-3 rounded-full bg-primary-container text-on-primary-container dark:text-white dark:border dark:border-primary-container/40 font-bold text-sm dark:bg-primary-container/20 dark:shadow-[0_0_10px_rgba(124,58,237,0.2)]">
-                    {data.badge1}
+                    {badge1}
                   </div>
                 )}
-                {data.badge2 && (
+                {badge2 && (
                   <div className="w-full md:w-auto text-center px-6 py-3 rounded-full bg-secondary-container text-on-secondary-container dark:text-white dark:border dark:border-secondary-container/40 font-bold text-sm dark:bg-secondary-container/20 dark:shadow-[0_0_10px_rgba(218,38,118,0.2)]">
-                    {data.badge2}
+                    {badge2}
                   </div>
                 )}
               </div>
@@ -55,17 +81,17 @@ export function WhyChooseUs({ data: propsData }: Props) {
                     {data.cell2.heading}
                   </h3>
                 )}
-                {data.cell2.description && (
+                {cell2Desc && (
                   <p className="text-on-surface-variant leading-relaxed">
-                    {data.cell2.description}
+                    {cell2Desc}
                   </p>
                 )}
               </div>
               <div className="mt-12">
                 {data.cell2.bigNumber && (
-                  <div className="font-display-md text-6xl font-black mb-2 text-on-surface dark:text-white dark:drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+                  <p className="font-display-md text-6xl font-black mb-2 text-on-surface dark:text-white dark:drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
                     {data.cell2.bigNumber}
-                  </div>
+                  </p>
                 )}
                 {data.cell2.label && (
                   <p className="text-sm font-label-md uppercase tracking-widest text-on-surface-variant opacity-80">
@@ -76,16 +102,16 @@ export function WhyChooseUs({ data: propsData }: Props) {
             </div>
           )}
 
-          {/* Bottom Cells */}
+          {/* Bottom Cells — stat/metric titles rendered as styled paragraphs per semantic heading order */}
           {data.cell3 && (
             <div className="md:col-span-4 glass-card p-10 rounded-xl reveal-on-scroll group dark:hover:border-primary-container/50 transition-colors">
               <div className="w-12 h-12 rounded-2xl bg-primary/10 dark:bg-primary/20 flex items-center justify-center text-primary dark:text-white mb-6 group-hover:scale-110 transition-transform">
                 <Headphones className="w-7 h-7" aria-hidden="true" />
               </div>
               {data.cell3.heading && (
-                <h3 className="font-headline-lg text-xl font-bold mb-4 text-on-surface dark:text-white">
+                <p className="font-headline-lg text-xl font-bold mb-4 text-on-surface dark:text-white">
                   {data.cell3.heading}
-                </h3>
+                </p>
               )}
               {data.cell3.description && (
                 <p className="text-on-surface-variant text-sm">{data.cell3.description}</p>
@@ -99,9 +125,9 @@ export function WhyChooseUs({ data: propsData }: Props) {
                 <Globe className="w-7 h-7" aria-hidden="true" />
               </div>
               {data.cell4.heading && (
-                <h3 className="font-headline-lg text-xl font-bold mb-4 text-on-surface dark:text-white">
+                <p className="font-headline-lg text-xl font-bold mb-4 text-on-surface dark:text-white">
                   {data.cell4.heading}
-                </h3>
+                </p>
               )}
               {data.cell4.description && (
                 <p className="text-on-surface-variant text-sm">{data.cell4.description}</p>
@@ -116,18 +142,18 @@ export function WhyChooseUs({ data: propsData }: Props) {
                 {data.cell5.heading && (
                   <h3 className="font-headline-lg text-xl font-bold mb-4">{data.cell5.heading}</h3>
                 )}
-                {data.cell5.description && (
+                {cell5Desc && (
                   <p className="text-white/90 dark:text-on-surface-variant text-sm mb-8">
-                    {data.cell5.description}
+                    {cell5Desc}
                   </p>
                 )}
                 <div className="flex items-center gap-4">
                   <div className="h-1 w-full bg-white/30 dark:bg-white/20 rounded-full">
                     <div className="h-full bg-white dark:bg-gradient-to-r dark:from-secondary-container dark:to-primary-container w-4/5 shadow-[0_0_10px_rgba(255,255,255,0.8)] dark:shadow-[0_0_10px_rgba(218,38,118,0.8)]"></div>
                   </div>
-                  {data.cell5.progressLabel && (
-                    <span className="font-bold text-sm text-white">
-                      {data.cell5.progressLabel}
+                  {cell5Progress && (
+                    <span className="font-bold text-sm text-white shrink-0">
+                      {cell5Progress}
                     </span>
                   )}
                 </div>

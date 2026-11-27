@@ -55,7 +55,7 @@ export function PartnerAppSteps({ data }: { data: any }) {
                       </div>
                     )}
                     {step.title && (
-                      <h4 className="font-display-sm text-xl font-bold text-on-background dark:text-white mb-3 tracking-wide">{step.title}</h4>
+                      <h3 className="font-display-sm text-xl font-bold text-on-background dark:text-white mb-3 tracking-wide">{step.title}</h3>
                     )}
                     {step.description && (
                       <p className="font-body-md text-on-surface-variant dark:text-[#94A3B8] leading-relaxed">{step.description}</p>

@@ -36,7 +36,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
         <div className="flex items-start gap-4 bg-primary/5 p-6 rounded-lg border-l-4 border-primary">
           <Info className="w-6 h-6 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <p className="text-primary font-medium">
-            Livengage acts as an official talent agency connecting creators with third-party live streaming applications. We do not own or operate the streaming platforms themselves.
+            Livengage acts as an independent talent agency connecting creators with third-party live streaming applications. We do not own or operate the streaming platforms themselves.
           </p>
         </div>
       </div>
@@ -48,7 +48,7 @@ export const TERMS_SECTIONS: TermsSection[] = [
     content: (
       <div className="space-y-6 text-on-surface-variant font-body-md text-body-md leading-relaxed">
         <p>
-          To maintain our official partnership status with top-tier apps, all Livengage talent and sub-agents must adhere to the following standards:
+          To maintain our partner standing with top-tier apps, all Livengage talent and sub-agents must adhere to the following standards:
         </p>
         <ul className="list-none space-y-4">
           <li className="flex gap-4">
@@ -91,17 +91,17 @@ export const TERMS_SECTIONS: TermsSection[] = [
         <p>Livengage guarantees secure and fast commission transfers based on your performance on partner applications.</p>
         <div className="grid md:grid-cols-2 gap-6 mt-8">
           <div className="border border-outline-variant p-6 rounded-xl bg-surface-container-low">
-            <h4 className="text-primary font-bold mb-3 flex items-center gap-2">
+            <h3 className="text-primary font-bold mb-3 flex items-center gap-2">
               <CreditCard className="w-5 h-5" aria-hidden="true" /> Host Payouts
-            </h4>
+            </h3>
             <p className="text-sm">
               Your earnings are calculated based on the virtual gifts received and hours streamed. Livengage facilitates these payouts based on the specific app's settlement cycle (daily or weekly via UPI and bank deposit).
             </p>
           </div>
           <div className="border border-outline-variant p-6 rounded-xl bg-surface-container-low">
-            <h4 className="text-primary font-bold mb-3 flex items-center gap-2">
+            <h3 className="text-primary font-bold mb-3 flex items-center gap-2">
               <Wallet className="w-5 h-5" aria-hidden="true" /> Agent Commissions
-            </h4>
+            </h3>
             <p className="text-sm">
               Agents earn a percentage of their recruited hosts' revenue. Payouts are dispatched promptly once funds are cleared from the respective streaming platform.
             </p>

@@ -16,8 +16,23 @@ export const metadata: Metadata = {
       'Compare top live streaming earning apps in India: Chill Chat (Chamet), Vone App (Poppo Live), Niki Live, and Bigo Live. Payout methods, beans conversion, and agency bonuses.',
     url: 'https://www.livengage.com/earning-apps',
     siteName: 'Livengage',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: 'Top Live Streaming Earning Apps in India (2026 Comparison) – Livengage',
+      },
+    ],
     locale: 'en_IN',
     type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Top Live Streaming Earning Apps in India (2026 Comparison) – Livengage',
+    description:
+      'Compare top live streaming earning apps in India: Chill Chat (Chamet), Vone App (Poppo Live), Niki Live, and Bigo Live. Payout methods, beans conversion, and agency bonuses.',
+    images: ['/og-image.png'],
   },
 };
 

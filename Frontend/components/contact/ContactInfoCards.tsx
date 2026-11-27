@@ -1,4 +1,7 @@
+'use client';
+
 import { Icon } from '@/components/ui/Icon';
+import { trackWhatsAppClick } from '@/lib/analytics';
 interface ContactChannelItem {
   id?: number;
   icon?: string;
@@ -45,6 +48,11 @@ export function ContactInfoCards({ data }: ContactInfoCardsProps) {
                 href={channel.linkHref}
                 target={channel.linkHref.startsWith('http') ? '_blank' : undefined}
                 rel={channel.linkHref.startsWith('http') ? 'noopener noreferrer' : undefined}
+                onClick={
+                  channel.linkHref.includes('wa.me')
+                    ? () => trackWhatsAppClick('general', 'contact_info_card')
+                    : undefined
+                }
               >
                 {channel.linkText}
               </a>

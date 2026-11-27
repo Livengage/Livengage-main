@@ -57,9 +57,9 @@ export function TechSpecsGrid({ data }: TechSpecsGridProps) {
                 )}
                 style={metric.borderColor && metric.borderColor.startsWith('#') ? { color: metric.borderColor } : {}}
               />
-              <h4 className="font-display-lg text-[48px] text-on-surface mb-1">
+              <p className="font-display-lg text-[48px] text-on-surface mb-1">
                 {metric.value}
-              </h4>
+              </p>
               <p className="font-label-md text-label-md text-on-surface-variant tracking-wider uppercase">
                 {metric.label}
               </p>

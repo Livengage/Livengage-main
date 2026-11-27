@@ -81,8 +81,8 @@ export const TIMELINE_MILESTONES = {
       year: '2024',
       title: 'Ecosystem Scale',
       description:
-        'Scaled our network to include over 10,000 active hosts and 5,000 dedicated agents worldwide.',
-      statValue: '10K+',
+        'Supporting 6,500+ active creators across 50+ countries and 5+ core partner streaming platforms with free host onboarding.',
+      statValue: '6,500+',
       statLabel: 'Active Creators',
       color: 'tertiary' as const,
       layout: 'left' as const,

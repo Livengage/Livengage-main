@@ -39,9 +39,9 @@ export function ValueCard({
         </div>
       )}
       {title && (
-        <h4 className="font-headline-lg text-headline-lg text-primary mb-2">
+        <h3 className="font-headline-lg text-headline-lg text-primary mb-2">
           {title}
-        </h4>
+        </h3>
       )}
       {description && (
         <p className="text-on-surface-variant reveal-on-scroll">
