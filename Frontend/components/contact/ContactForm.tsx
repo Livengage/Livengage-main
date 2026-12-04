@@ -10,17 +10,23 @@ interface ContactFormProps {
   apiRoute?: string;
 }
 
+const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/official.livengage@gmail.com';
+const CC_ADMIN_EMAIL = 'support@livengage.com';
+
+const INITIAL_FORM_DATA = {
+  name: '',
+  email: '',
+  phoneNumber: '',
+  country: 'India',
+  appName: 'Chill Chat (Chamet)',
+  message: '',
+};
+
 export function ContactForm({ title = "Send an Inquiry", buttonText = "Dispatch Message", apiRoute = "/api/contact" }: ContactFormProps) {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phoneNumber: '',
-    country: 'India',
-    appName: 'Chill Chat (Chamet)',
-    message: '',
-  });
+  const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('Something went wrong while sending your message. Please try again.');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData(prev => ({
@@ -31,36 +37,84 @@ export function ContactForm({ title = "Send an Inquiry", buttonText = "Dispatch 
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmed = {
+      name: formData.name.trim(),
+      email: formData.email.trim(),
+      phoneNumber: formData.phoneNumber.trim(),
+      country: formData.country.trim(),
+      appName: formData.appName,
+      message: formData.message.trim(),
+    };
+
+    if (!trimmed.name || !trimmed.email || !trimmed.phoneNumber || !trimmed.message) {
+      setErrorMessage('Please fill in all required fields before submitting.');
+      setStatus('error');
+      return;
+    }
+
     setStatus('loading');
+    setErrorMessage('Something went wrong while sending your message. Please try again.');
+
+    const isAgentApplication = apiRoute.includes('agent-application');
+    const subject = isAgentApplication
+      ? `New Agent Application: ${trimmed.name} - Livengage`
+      : `New Inquiry from ${trimmed.name} - Livengage Contact`;
 
     try {
-      const res = await fetch(apiRoute, {
+      // Save to Strapi in background if available without blocking email delivery
+      void fetch(apiRoute, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...trimmed,
+          skipEmail: true,
+        }),
+      }).catch(() => {});
+
+      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify({
+          name: trimmed.name,
+          email: trimmed.email,
+          phoneNumber: trimmed.phoneNumber,
+          country: trimmed.country || 'Not provided',
+          appName: trimmed.appName,
+          message: trimmed.message,
+          _cc: CC_ADMIN_EMAIL,
+          _replyto: trimmed.email,
+          _subject: subject,
+          _template: 'table',
+          _captcha: 'false',
+        }),
       });
 
-      if (res.ok) {
-        trackAgentFormSubmit({ app: formData.appName, country: formData.country });
+      const data = await res.json().catch(() => null);
+      const isDelivered = res.ok && (data?.success === true || data?.success === 'true');
+
+      if (isDelivered) {
+        trackAgentFormSubmit({ app: trimmed.appName, country: trimmed.country });
         setStatus('success');
-        setFormData({
-          name: '',
-          email: '',
-          phoneNumber: '',
-          country: 'India',
-          appName: 'Chill Chat (Chamet)',
-          message: '',
-        });
+        setFormData(INITIAL_FORM_DATA);
       } else {
-        trackAgentFormSubmit({ app: formData.appName, country: formData.country });
-        setStatus('success');
+        const apiMessage = typeof data?.message === 'string' ? data.message : '';
+        console.error('Contact form submission failed:', data || res.statusText);
+        if (apiMessage.toLowerCase().includes('activat')) {
+          setErrorMessage('Admin email activation is pending. Please check official.livengage@gmail.com and click the FormSubmit "Activate Form" link.');
+        } else if (apiMessage) {
+          setErrorMessage(apiMessage);
+        }
+        setStatus('error');
       }
     } catch (error) {
       console.error('Error submitting form:', error);
-      trackAgentFormSubmit({ app: formData.appName, country: formData.country });
-      setStatus('success');
+      setErrorMessage('Network error while sending your message. Please check your connection and try again.');
+      setStatus('error');
     }
   };
 
@@ -91,7 +145,7 @@ export function ContactForm({ title = "Send an Inquiry", buttonText = "Dispatch 
       
           {status === 'error' && (
             <div className="mb-6 p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-500 text-sm">
-              Something went wrong while sending your message. Please try again.
+              {errorMessage}
             </div>
           )}
 
