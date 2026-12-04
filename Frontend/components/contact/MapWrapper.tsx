@@ -2,47 +2,129 @@
 
 import React from 'react';
 import { useTheme } from 'next-themes';
+import { MapPin, ExternalLink } from 'lucide-react';
 
 interface MapWrapperProps {
-  // We can still accept networks if needed, but we'll focus the map on New Delhi.
-  networks?: any;
+  networks?: unknown;
 }
 
-export function MapWrapper({ networks }: MapWrapperProps) {
+interface OfficeMapLocation {
+  title: string;
+  badge: string;
+  lines: string[];
+  query: string;
+  mapsHref: string;
+}
+
+const OFFICE_LOCATIONS: OfficeMapLocation[] = [
+  {
+    title: 'Global Headquarters (Singapore)',
+    badge: 'Singapore HQ',
+    lines: [
+      'LIVENGAGE',
+      '1 Wallich St, Guocotower, Floor 1',
+      'Singapore 078881',
+    ],
+    query: '1 Wallich St, Guocotower, Singapore 078881',
+    mapsHref: 'https://maps.google.com/?q=1+Wallich+St+Guocotower+Singapore+078881',
+  },
+  {
+    title: 'India Office (New Delhi)',
+    badge: 'India Office',
+    lines: [
+      'LIVENGAGE',
+      'RZH 700/A, Raj Nagar Part - 2',
+      'Palam Colony, New Delhi 110077',
+    ],
+    query: 'RZH 700/A, Raj Nagar Part - 2, Palam Colony, New Delhi 110077',
+    mapsHref: 'https://maps.google.com/?q=RZH+700/A,+Raj+Nagar+Part+-+2,+Palam+Colony,+New+Delhi+110077',
+  },
+];
+
+const emptySubscribe = () => () => {};
+
+export function MapWrapper({}: MapWrapperProps) {
   const { resolvedTheme } = useTheme();
   const isDark = resolvedTheme === 'dark';
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = React.useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   if (!mounted) {
-    return <div className="w-full h-[500px] mt-12 bg-white dark:bg-[#150222] rounded-3xl animate-pulse"></div>;
+    return (
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+        <div className="w-full h-[460px] bg-white dark:bg-[#150222] rounded-3xl animate-pulse" />
+        <div className="w-full h-[460px] bg-white dark:bg-[#150222] rounded-3xl animate-pulse" />
+      </div>
+    );
   }
 
-  const mapQuery = encodeURIComponent("LIVENGAGE, RZH 700/A, Raj Nagar Part - 2, Palam Colony, New Delhi 110077");
-
   return (
-    <div className="w-full h-[500px] mt-12 rounded-3xl overflow-hidden shadow-xl border border-outline-variant/20 dark:border-[#3B0764]/50 relative bg-surface-container-low dark:bg-[#150222]">
-      <iframe
-        width="100%"
-        height="100%"
-        frameBorder="0"
-        scrolling="no"
-        marginHeight={0}
-        marginWidth={0}
-        src={`https://maps.google.com/maps?width=100%25&height=600&hl=en&q=${mapQuery}&t=&z=13&ie=UTF8&iwloc=B&output=embed`}
-        className="w-full h-full"
-        style={{
-          // Apply a CSS filter in dark mode to invert the map colors and shift the hue to match our purple theme.
-          filter: isDark ? 'invert(90%) hue-rotate(190deg) contrast(1.1) brightness(0.9) grayscale(20%)' : 'grayscale(30%) contrast(1.1)',
-        }}
-        title="Livengage India Office Location"
-      ></iframe>
-      
-      {/* Overlay gradient to blend edges and make it look premium */}
-      <div className="absolute inset-0 pointer-events-none rounded-3xl border border-black/5 dark:border-white/10 shadow-[inset_0_0_40px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_60px_rgba(0,0,0,0.5)]"></div>
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-12">
+      {OFFICE_LOCATIONS.map((loc) => {
+        const mapQuery = encodeURIComponent(loc.query);
+        return (
+          <div
+            key={loc.badge}
+            className="rounded-3xl overflow-hidden shadow-xl border border-outline-variant/20 dark:border-[#3B0764]/50 bg-surface dark:bg-[#1F0233] flex flex-col"
+          >
+            <div className="p-5 md:p-6 flex items-start justify-between gap-4 border-b border-outline-variant/20 dark:border-white/10">
+              <div className="flex items-start gap-3">
+                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                    {loc.badge}
+                  </span>
+                  <h3 className="text-lg font-bold text-on-surface dark:text-white mt-0.5">
+                    {loc.title}
+                  </h3>
+                  <p className="text-sm text-on-surface-variant dark:text-[#94A3B8] mt-1 leading-relaxed">
+                    {loc.lines.map((line, i) => (
+                      <React.Fragment key={line}>
+                        {line}
+                        {i < loc.lines.length - 1 && <br />}
+                      </React.Fragment>
+                    ))}
+                  </p>
+                </div>
+              </div>
+              <a
+                href={loc.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="shrink-0 inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:underline px-3 py-1.5 rounded-full bg-primary/10"
+              >
+                <span>Open Map</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+
+            <div className="w-full h-[380px] relative bg-surface-container-low dark:bg-[#150222]">
+              <iframe
+                width="100%"
+                height="100%"
+                frameBorder="0"
+                scrolling="no"
+                marginHeight={0}
+                marginWidth={0}
+                src={`https://maps.google.com/maps?width=100%25&height=600&hl=en&q=${mapQuery}&t=&z=15&ie=UTF8&iwloc=B&output=embed`}
+                className="w-full h-full"
+                style={{
+                  filter: isDark
+                    ? 'invert(90%) hue-rotate(190deg) contrast(1.1) brightness(0.9) grayscale(20%)'
+                    : 'grayscale(30%) contrast(1.1)',
+                }}
+                title={loc.title}
+              />
+              <div className="absolute inset-0 pointer-events-none border-t border-black/5 dark:border-white/10 shadow-[inset_0_0_40px_rgba(0,0,0,0.05)] dark:shadow-[inset_0_0_60px_rgba(0,0,0,0.5)]" />
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
