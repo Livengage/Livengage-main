@@ -17,6 +17,7 @@ import {
   HOST_APPLICATION_DATA,
 } from '@/constants/become-a-host';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
+import { VONE_LINKS } from '@/constants/site-stats';
 import { CreditCard, Landmark, ShieldCheck, Zap, HelpCircle, ChevronDown, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -123,7 +124,9 @@ export default async function BecomeAHostPage() {
       primaryCtaLabel: 'Apply as a Host Now',
       primaryCtaHref: '#apply-now',
       secondaryCtaLabel: 'Join Vone with our invite link',
-      secondaryCtaHref: 'https://invite-vone.com/fnP7Zr',
+      secondaryCtaHref: VONE_LINKS.hostInviteUrl,
+      tertiaryCtaLabel: 'Download Vone App',
+      tertiaryCtaHref: VONE_LINKS.agentDownloadUrl,
     },
     stats: { stats: HOST_STATS },
     requirements: rawRequirements

@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, MessageCircle, ShieldAlert } from 'lucide-react';
 import { BreadcrumbJsonLd, FaqJsonLd, HowToJsonLd } from '@/components/JsonLd';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
+import { TrackedInviteLink } from '@/components/TrackedInviteLink';
+import { VONE_LINKS } from '@/constants/site-stats';
 
 const FAQS = [
   {
@@ -92,7 +94,7 @@ export default function HindiVoneAppAgencyPage() {
           <p className="text-on-surface-variant text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
             Vone App भारत में Poppo Live का आधिकारिक और सुरक्षित लाइव स्ट्रीमिंग प्लेटफॉर्म है। Livengage के साथ फ्री में वेरिफाइड होस्ट या सब-एजेंट बनकर सोलो लाइव, पार्टी रूम्स और PK बैटल्स के जरिए साप्ताहिक UPI व बैंक पेआउट प्राप्त करें।
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4 pt-2">
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
             <Link
               href="/become-a-host"
               className="btn-gradient px-8 py-4 rounded-full text-white font-bold inline-flex items-center justify-center gap-2 shadow-lg"
@@ -109,6 +111,22 @@ export default function HindiVoneAppAgencyPage() {
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>WhatsApp पर हिंदी सहायता</span>
             </TrackedWhatsAppLink>
+            <TrackedInviteLink
+              app="vone"
+              href={VONE_LINKS.hostInviteUrl}
+              className="px-7 py-4 rounded-full border border-primary/40 bg-primary/10 text-primary font-bold inline-flex items-center justify-center gap-2 hover:bg-primary/20 transition-colors"
+            >
+              <span>Vone Host Invite Link</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </TrackedInviteLink>
+            <TrackedInviteLink
+              app="vone"
+              href={VONE_LINKS.agentDownloadUrl}
+              className="px-7 py-4 rounded-full border border-secondary/40 bg-secondary/10 text-secondary font-bold inline-flex items-center justify-center gap-2 hover:bg-secondary/20 transition-colors"
+            >
+              <span>Vone Agent / App Download</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </TrackedInviteLink>
           </div>
           <p className="text-xs text-on-surface-variant">
             English version:{' '}

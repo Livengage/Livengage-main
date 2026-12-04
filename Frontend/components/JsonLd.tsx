@@ -38,13 +38,23 @@ export function OrganizationJsonLd() {
       'https://www.linkedin.com/company/livengage',
       'https://t.me/livengage',
     ],
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '1 Wallich St, Guocotower, Floor 1',
-      addressLocality: 'Singapore',
-      postalCode: '078881',
-      addressCountry: 'SG',
-    },
+    address: [
+      {
+        '@type': 'PostalAddress',
+        streetAddress: '1 Wallich St, Guocotower, Floor 1',
+        addressLocality: 'Singapore',
+        postalCode: '078881',
+        addressCountry: 'SG',
+      },
+      {
+        '@type': 'PostalAddress',
+        streetAddress: 'RZH 700/A, Raj Nagar Part - 2, Palam Colony',
+        addressLocality: 'New Delhi',
+        addressRegion: 'Delhi',
+        postalCode: '110077',
+        addressCountry: 'IN',
+      },
+    ],
   };
 
   return (

@@ -2,6 +2,7 @@
 
 import { getMediaUrl } from '@/lib/api';
 import { trackInviteLinkClick } from '@/lib/analytics';
+import { VONE_LINKS } from '@/constants/site-stats';
 import { ArrowRight } from 'lucide-react';
 
 interface HeroData {
@@ -12,6 +13,8 @@ interface HeroData {
   primaryCtaHref?: string;
   secondaryCtaLabel?: string;
   secondaryCtaHref?: string;
+  tertiaryCtaLabel?: string;
+  tertiaryCtaHref?: string;
   image?: any;
 }
 
@@ -29,7 +32,9 @@ export function HeroSection({ data }: HeroSectionProps) {
     primaryCtaLabel = 'Apply as a Host Now',
     primaryCtaHref = '#apply-now',
     secondaryCtaLabel,
-    secondaryCtaHref = 'https://invite-vone.com/fnP7Zr',
+    secondaryCtaHref = VONE_LINKS.hostInviteUrl,
+    tertiaryCtaLabel = 'Download Vone App',
+    tertiaryCtaHref = VONE_LINKS.agentDownloadUrl,
     image,
   } = data;
 
@@ -91,6 +96,18 @@ export function HeroSection({ data }: HeroSectionProps) {
               {displaySecondaryLabel}
               <ArrowRight className="w-4 h-4 opacity-70" />
             </a>
+            {tertiaryCtaHref && (
+              <a
+                className="px-8 py-4 rounded-full border-2 border-primary/40 bg-primary/10 text-primary font-bold text-base md:text-lg hover:bg-primary/20 transition-colors flex items-center gap-2"
+                href={tertiaryCtaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackInviteLinkClick('vone', tertiaryCtaHref)}
+              >
+                {tertiaryCtaLabel}
+                <ArrowRight className="w-4 h-4 opacity-70" />
+              </a>
+            )}
           </div>
         </div>
 

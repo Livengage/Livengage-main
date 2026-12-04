@@ -46,6 +46,21 @@ export const CONTACT_CHANNELS: ContactChannel[] = [
     linkText: 'View on Map',
     linkHref: 'https://maps.google.com/?q=1+Wallich+St+Guocotower+Singapore+078881',
   },
+  {
+    icon: 'location_on',
+    iconBgClass: 'bg-primary/10',
+    iconColorClass: 'text-primary',
+    title: 'India Office',
+    description: (
+      <>
+        LIVENGAGE<br />
+        RZH 700/A, Raj Nagar Part - 2<br />
+        Palam Colony, New Delhi 110077
+      </>
+    ),
+    linkText: 'View on Map',
+    linkHref: 'https://maps.google.com/?q=RZH+700/A,+Raj+Nagar+Part+-+2,+Palam+Colony,+New+Delhi+110077',
+  },
 ];
 
 export const OPERATIONAL_NETWORKS: RegionNode[] = [

@@ -14,6 +14,39 @@ import {
 } from 'lucide-react';
 import { AppRichContent, INCOME_DISCLAIMER_TEXT } from '@/data/app-pages-content';
 import { TrackedWhatsAppLink } from '@/components/TrackedWhatsAppLink';
+import { TrackedInviteLink } from '@/components/TrackedInviteLink';
+
+function InviteLinksButtons({
+  appKey,
+  inviteLinks,
+  paddingClass,
+}: {
+  appKey: AppRichContent['appKey'];
+  inviteLinks?: AppRichContent['inviteLinks'];
+  paddingClass: string;
+}) {
+  if (!inviteLinks) return null;
+  return (
+    <>
+      <TrackedInviteLink
+        app={appKey}
+        href={inviteLinks.hostUrl}
+        className={`${paddingClass} rounded-full border border-primary/40 bg-primary/10 text-primary font-bold inline-flex items-center gap-2 hover:bg-primary/20 transition-colors`}
+      >
+        <span>{inviteLinks.hostLabel}</span>
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </TrackedInviteLink>
+      <TrackedInviteLink
+        app={appKey}
+        href={inviteLinks.agentUrl}
+        className={`${paddingClass} rounded-full border border-secondary/40 bg-secondary/10 text-secondary font-bold inline-flex items-center gap-2 hover:bg-secondary/20 transition-colors`}
+      >
+        <span>{inviteLinks.agentLabel}</span>
+        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+      </TrackedInviteLink>
+    </>
+  );
+}
 
 export function AppPageRichSections({ content }: { content: AppRichContent }) {
   return (
@@ -67,6 +100,11 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>Chat on WhatsApp</span>
             </TrackedWhatsAppLink>
+            <InviteLinksButtons
+              appKey={content.appKey}
+              inviteLinks={content.inviteLinks}
+              paddingClass="px-6 py-3.5 text-sm md:text-base"
+            />
             <Link
               href="/earning-apps"
               className="px-6 py-3.5 rounded-full border border-outline-variant text-on-surface dark:text-white font-semibold text-sm md:text-base inline-flex items-center gap-2 hover:bg-surface-container transition-colors"
@@ -327,6 +365,11 @@ export function AppPageRichSections({ content }: { content: AppRichContent }) {
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               <span>WhatsApp Our Coordinator</span>
             </TrackedWhatsAppLink>
+            <InviteLinksButtons
+              appKey={content.appKey}
+              inviteLinks={content.inviteLinks}
+              paddingClass="px-7 py-4"
+            />
           </div>
         </div>
       </section>

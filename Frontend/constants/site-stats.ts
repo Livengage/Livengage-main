@@ -17,7 +17,7 @@ export const SITE_STATS = {
   responseTime: '< 2 Hours',
   hostRetention: '95%+ Active Streamer Continuity',
   indiaOffice: {
-    address: 'DLF Cyber City, Tower 10, Gurugram, Haryana, India',
+    address: 'RZH 700/A, Raj Nagar Part - 2, Palam Colony, New Delhi 110077',
     email: 'support@livengage.com',
     phone: '+91 87968 02120',
   },
@@ -27,3 +27,8 @@ export const SITE_STATS = {
     phone: '+91 87968 02120',
   },
 };
+
+export const VONE_LINKS = {
+  hostInviteUrl: 'https://invite-vone.com/fnP7Zr',
+  agentDownloadUrl: 'https://vp.vone.live/wx5GEZ',
+} as const;

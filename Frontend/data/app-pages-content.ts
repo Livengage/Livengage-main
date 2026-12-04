@@ -1,3 +1,5 @@
+import { VONE_LINKS } from '@/constants/site-stats';
+
 export interface AppRichContent {
   slug: string;
   appKey: 'vone' | 'chill_chat' | 'niki' | 'bigo';
@@ -57,6 +59,12 @@ export interface AppRichContent {
     posterUrl: string;
   };
   whatsappMessage: string;
+  inviteLinks?: {
+    hostLabel: string;
+    hostUrl: string;
+    agentLabel: string;
+    agentUrl: string;
+  };
 }
 
 export const INCOME_DISCLAIMER_TEXT =
@@ -182,6 +190,12 @@ export const APP_RICH_CONTENT: Record<string, AppRichContent> = {
       posterUrl: 'https://api.livengage.com/uploads/Gemini_Generated_Image_35wf8235wf8235wf_61fde5c937.png',
     },
     whatsappMessage: 'Hello Livengage! I want to join Vone App (Poppo Live) as a Host or Agent.',
+    inviteLinks: {
+      hostLabel: 'Vone Host Invite Link',
+      hostUrl: VONE_LINKS.hostInviteUrl,
+      agentLabel: 'Vone Agent / App Download',
+      agentUrl: VONE_LINKS.agentDownloadUrl,
+    },
   },
 
   'chill-chat-agency': {

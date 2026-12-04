@@ -21,8 +21,7 @@ export function MapWrapper({ networks }: MapWrapperProps) {
     return <div className="w-full h-[500px] mt-12 bg-white dark:bg-[#150222] rounded-3xl animate-pulse"></div>;
   }
 
-  // The query can be updated to the exact address like "Palam, New Delhi" when provided.
-  const mapQuery = encodeURIComponent("LIVENGAGE, 1 Wallich St, Singapore 078881");
+  const mapQuery = encodeURIComponent("LIVENGAGE, RZH 700/A, Raj Nagar Part - 2, Palam Colony, New Delhi 110077");
 
   return (
     <div className="w-full h-[500px] mt-12 rounded-3xl overflow-hidden shadow-xl border border-outline-variant/20 dark:border-[#3B0764]/50 relative bg-surface-container-low dark:bg-[#150222]">
@@ -39,7 +38,7 @@ export function MapWrapper({ networks }: MapWrapperProps) {
           // Apply a CSS filter in dark mode to invert the map colors and shift the hue to match our purple theme.
           filter: isDark ? 'invert(90%) hue-rotate(190deg) contrast(1.1) brightness(0.9) grayscale(20%)' : 'grayscale(30%) contrast(1.1)',
         }}
-        title="HQ Location"
+        title="Livengage India Office Location"
       ></iframe>
       
       {/* Overlay gradient to blend edges and make it look premium */}

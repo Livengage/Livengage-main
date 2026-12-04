@@ -11,7 +11,8 @@ import {
   BECOME_AN_AGENT_APPLICATION,
 } from '@/constants/become-an-agent';
 import { EXACT_FEATURED_PARTNER_APPS } from '@/data/featured-partner-apps';
-import { SITE_STATS } from '@/constants/site-stats';
+import { SITE_STATS, VONE_LINKS } from '@/constants/site-stats';
+import { TrackedInviteLink } from '@/components/TrackedInviteLink';
 import {
   ArrowRight,
   CheckCircle2,
@@ -158,7 +159,7 @@ export default async function BecomeAnAgentPage() {
             <p className="font-body-lg text-base md:text-xl text-on-surface-variant dark:text-[#94A3B8] mb-10 max-w-xl leading-relaxed">
               {hero.description}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-wrap gap-4">
               <a
                 className="btn-gradient px-8 py-4 rounded-full text-white font-bold text-base md:text-lg flex items-center justify-center gap-2 hover:scale-105 transition-all shadow-lg"
                 href="#apply"
@@ -172,6 +173,22 @@ export default async function BecomeAnAgentPage() {
               >
                 {hero.secondaryCtaLabel}
               </a>
+              <TrackedInviteLink
+                app="vone"
+                href={VONE_LINKS.agentDownloadUrl}
+                className="px-8 py-4 rounded-full border-2 border-primary/40 bg-primary/10 text-primary font-bold text-base md:text-lg flex items-center justify-center gap-2 hover:bg-primary/20 transition-colors"
+              >
+                <span>Vone Agent / App Download</span>
+                <ArrowRight className="w-4 h-4" />
+              </TrackedInviteLink>
+              <TrackedInviteLink
+                app="vone"
+                href={VONE_LINKS.hostInviteUrl}
+                className="px-8 py-4 rounded-full border-2 border-secondary/40 bg-secondary/10 text-secondary font-bold text-base md:text-lg flex items-center justify-center gap-2 hover:bg-secondary/20 transition-colors"
+              >
+                <span>Vone Host Invite Link</span>
+                <ArrowRight className="w-4 h-4" />
+              </TrackedInviteLink>
             </div>
           </div>
 
