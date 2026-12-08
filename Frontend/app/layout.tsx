@@ -29,7 +29,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 /* ── SEO Metadata ─────────────────────────────────────────────────────────── */
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
 const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION;
-const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID;
+const metaPixelId = process.env.NEXT_PUBLIC_META_PIXEL_ID || '2058684481486671';
 
 const verificationConfig: Metadata['verification'] =
   googleVerification || bingVerification
@@ -121,13 +121,6 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Preconnect for Google Fonts & Icons (Core Web Vitals LCP optimization) */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        {/* Organization and WebSite Structured Data */}
-        <OrganizationJsonLd />
-        <WebSiteJsonLd />
         {/* Google Tag Manager */}
         <Script
           id="gtm-script"
@@ -141,6 +134,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* End Google Tag Manager */}
+
+        {/* Preconnect for Google Fonts & Icons (Core Web Vitals LCP optimization) */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+        {/* Organization and WebSite Structured Data */}
+        <OrganizationJsonLd />
+        <WebSiteJsonLd />
 
         {/* Google Analytics 4 */}
         <Script
@@ -162,21 +163,21 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         {/* End Google Analytics 4 */}
 
-        {/* Meta Pixel (activates automatically once NEXT_PUBLIC_META_PIXEL_ID is provided) */}
-        {metaPixelId && (
-          <Script
-            id="meta-pixel"
-            strategy="afterInteractive"
-            dangerouslySetInnerHTML={{
-              __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        {/* Meta Pixel Code */}
+        <Script
+          id="meta-pixel"
+          strategy="afterInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','${metaPixelId}');fbq('track','PageView');`,
-            }}
-          />
-        )}
+fbq('init', '${metaPixelId}');
+fbq('track', 'PageView');`,
+          }}
+        />
+        {/* End Meta Pixel Code */}
       </head>
       <body className="bg-background text-on-surface font-body-md mesh-gradient overflow-x-hidden">
         {/* Google Tag Manager (noscript) */}
@@ -189,6 +190,19 @@ fbq('init','${metaPixelId}');fbq('track','PageView');`,
           />
         </noscript>
         {/* End Google Tag Manager (noscript) */}
+
+        {/* Meta Pixel (noscript) */}
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            height="1"
+            width="1"
+            style={{ display: 'none' }}
+            src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+            alt=""
+          />
+        </noscript>
+        {/* End Meta Pixel (noscript) */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ScrollRevealProvider>
             <Navbar />
